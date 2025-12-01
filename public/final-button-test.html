@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 Final Button Test</title>
+    <style>
+        body { 
+            font-family: 'Arial', sans-serif; 
+            margin: 0; 
+            padding: 40px; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        
+        .container { 
+            max-width: 800px; 
+            margin: 0 auto; 
+            background: white; 
+            padding: 40px; 
+            border-radius: 15px; 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            color: #333;
+        }
+        
+        h1 { 
+            text-align: center; 
+            margin-bottom: 30px; 
+            color: #4f46e5;
+            font-size: 2.5em;
+        }
+        
+        .test-section { 
+            margin: 20px 0; 
+            padding: 20px; 
+            background: #f8f9fa; 
+            border-radius: 10px; 
+            border-left: 5px solid #4f46e5;
+        }
+        
+        .test-button {
+            background: linear-gradient(45deg, #4f46e5, #7c3aed);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            margin: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+        }
+        
+        .test-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(79, 70, 229, 0.4);
+        }
+        
+        .test-button:active {
+            transform: translateY(0);
+        }
+        
+        .success-button {
+            background: linear-gradient(45deg, #10b981, #059669);
+        }
+        
+        .danger-button {
+            background: linear-gradient(45deg, #ef4444, #dc2626);
+        }
+        
+        .results {
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            max-height: 400px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+        
+        .success { color: #10b981; font-weight: bold; }
+        .error { color: #ef4444; font-weight: bold; }
+        .info { color: #3b82f6; font-weight: bold; }
+        
+        .status {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin: 5px;
+        }
+        
+        .status.working { background: #dcfce7; color: #166534; }
+        .status.error { background: #fef2f2; color: #991b1b; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Final Button Responsiveness Test</h1>
+        <p style="text-align: center; color: #6b7280; margin-bottom: 40px;">
+            Testing semua metode button handling untuk unified-scanner
+        </p>
+        
+        <div class="test-section">
+            <h3>📋 Test Results</h3>
+            <div id="results" class="results">
+                <strong>🔄 Starting tests...</strong><br>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h3>🎯 Button Tests</h3>
+            
+            <!-- METHOD 1: onclick attribute -->
+            <button 
+                id="start-scan" 
+                class="test-button" 
+                onclick="handleStartScan()">
+                ▶️ Mulai Scan (onclick)
+            </button>
+            
+            <!-- METHOD 2: addEventListener -->
+            <button 
+                id="addEventListener-test" 
+                class="test-button success-button">
+                🔧 addEventListener Test
+            </button>
+            
+            <!-- METHOD 3: Debug function -->
+            <button 
+                id="debug-test" 
+                class="test-button" 
+                onclick="testButton()">
+                🧪 Debug Test (onclick)
+            </button>
+            
+            <!-- METHOD 4: Stop button (hidden initially) -->
+            <button 
+                id="stop-scan" 
+                class="test-button danger-button" 
+                onclick="stopScanning()" 
+                style="display: none;">
+                ⏹️ Stop Scan
+            </button>
+        </div>
+        
+        <div class="test-section">
+            <h3>📊 Status Monitor</h3>
+            <div id="status-monitor">
+                <span class="status working">JavaScript: ✅ Working</span>
+                <span class="status working">DOM: ✅ Ready</span>
+                <span class="status working" id="time-status">Time: ✅ Updating</span>
+            </div>
+            <div id="currentTime" style="margin-top: 15px; font-weight: bold; font-size: 18px;"></div>
+        </div>
+    </div>
+
+    <script>
+        // Enhanced logging
+        function log(message, type = 'info') {
+            const resultsDiv = document.getElementById('results');
+            const time = new Date().toLocaleTimeString();
+            const colors = {
+                'success': 'success',
+                'error': 'error', 
+                'info': 'info'
+            };
+            
+            resultsDiv.innerHTML += `<span class="${colors[type]}">[${time}] ${message}</span><br>`;
+            resultsDiv.scrollTop = resultsDiv.scrollHeight;
+            console.log(`[${type.toUpperCase()}] ${message}`);
+        }
+        
+        // EXACT SAME FUNCTIONS AS UNIFIED-SCANNER
+        function testButton() {
+            alert('🧪 Debug Test: JavaScript bekerja dengan baik!');
+            log('✅ testButton() called successfully - onclick attribute WORKING!', 'success');
+            
+            // Visual feedback
+            const btn = document.getElementById('start-scan');
+            if (btn) {
+                const originalBg = btn.style.background;
+                btn.style.background = 'linear-gradient(45deg, #10b981, #059669)';
+                setTimeout(() => {
+                    btn.style.background = originalBg;
+                    log('✅ Button visual feedback completed', 'success');
+                }, 1000);
+            }
+        }
+
+        function handleStartScan() {
+            alert('🎯 Start Scan: Function berhasil dipanggil!');
+            log('✅ handleStartScan() called successfully - onclick attribute WORKING!', 'success');
+            
+            const startBtn = document.getElementById('start-scan');
+            const stopBtn = document.getElementById('stop-scan');
+            
+            if (startBtn && stopBtn) {
+                // Change button state
+                startBtn.innerHTML = '⏳ Loading...';
+                startBtn.disabled = true;
+                log('✅ Button innerHTML changed to loading state', 'success');
+                
+                // Simulate loading for 2 seconds
+                setTimeout(() => {
+                    startBtn.style.display = 'none';
+                    stopBtn.style.display = 'inline-block';
+                    alert('✅ Scanner simulation started - buttons switched!');
+                    log('✅ Buttons switched successfully - UI state management WORKING!', 'success');
+                }, 2000);
+            } else {
+                alert('❌ Error: Buttons tidak ditemukan!');
+                log('❌ Buttons not found in DOM', 'error');
+            }
+        }
+
+        function stopScanning() {
+            alert('🛑 Stop Scanning: Function berhasil dipanggil!');
+            log('✅ stopScanning() called successfully - onclick attribute WORKING!', 'success');
+            
+            const startBtn = document.getElementById('start-scan');
+            const stopBtn = document.getElementById('stop-scan');
+            
+            if (startBtn && stopBtn) {
+                startBtn.innerHTML = '▶️ Mulai Scan (onclick)';
+                startBtn.disabled = false;
+                startBtn.style.display = 'inline-block';
+                stopBtn.style.display = 'none';
+                alert('✅ Scanner stopped - buttons reset!');
+                log('✅ Buttons reset successfully - full cycle WORKING!', 'success');
+            }
+        }
+
+        // Time update function
+        function updateCurrentTime() {
+            const timeElement = document.getElementById('currentTime');
+            if (timeElement) {
+                const now = new Date();
+                const timeString = now.toLocaleTimeString('id-ID', {
+                    hour12: false,
+                    hour: '2-digit',
+                    minute: '2-digit', 
+                    second: '2-digit'
+                });
+                timeElement.innerHTML = `🕐 Current Time: ${timeString}`;
+                
+                // Update status
+                const timeStatus = document.getElementById('time-status');
+                if (timeStatus) {
+                    timeStatus.textContent = 'Time: ✅ Live Update Active';
+                }
+            }
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            log('✅ Page loaded - DOM ready', 'success');
+            
+            // Test all button detection
+            const buttons = [
+                'start-scan',
+                'addEventListener-test', 
+                'debug-test',
+                'stop-scan'
+            ];
+            
+            buttons.forEach(id => {
+                const btn = document.getElementById(id);
+                if (btn) {
+                    log(`✅ Button '${id}' found in DOM`, 'success');
+                    
+                    // Log onclick attribute if exists
+                    const onclickAttr = btn.getAttribute('onclick');
+                    if (onclickAttr) {
+                        log(`  └─ onclick: ${onclickAttr}`, 'info');
+                    }
+                } else {
+                    log(`❌ Button '${id}' NOT found in DOM`, 'error');
+                }
+            });
+            
+            // Add addEventListener test
+            const addEventBtn = document.getElementById('addEventListener-test');
+            if (addEventBtn) {
+                addEventBtn.addEventListener('click', function() {
+                    alert('🔧 addEventListener test berhasil!');
+                    log('✅ addEventListener method WORKING!', 'success');
+                });
+                log('✅ addEventListener attached successfully', 'success');
+            }
+            
+            // Start time updates
+            updateCurrentTime();
+            setInterval(updateCurrentTime, 1000);
+            
+            log('✅ All initialization completed successfully', 'success');
+            log('🎯 Ready for button testing - click any button above!', 'info');
+        });
+
+        // Global error handler
+        window.addEventListener('error', function(e) {
+            log(`🚨 JavaScript Error: ${e.message} at line ${e.lineno}`, 'error');
+            console.error('JavaScript Error Details:', e);
+        });
+
+        // Test if JavaScript is working immediately
+        log('📜 Script loaded successfully - JavaScript engine WORKING!', 'success');
+        log('🌐 User Agent: ' + navigator.userAgent.substring(0, 50) + '...', 'info');
+        log('📍 URL: ' + window.location.href, 'info');
+    </script>
+</body>
+</html>

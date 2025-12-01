@@ -1,0 +1,305 @@
+@extends('layouts.app_sneat_superadmin')
+
+@section('title', 'Tambah Berita')
+
+@section('content')
+<!-- Breadcrumb -->
+    <div class="row">
+        <div class="col-12">
+            <nav aria-label="breadcrumb" class="mb-4">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item">
+                        <a href="{{ route('admin.berita.index') }}">Berita</a>
+                    </li>
+                    <li class="breadcrumb-item active">Tambah Berita</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <form action="{{ route('admin.berita.store') }}" method="POST" enctype="multipart/form-data">
+        @csrf
+        <div class="row">
+            <!-- Main Content -->
+            <div class="col-lg-8">
+                <!-- Basic Information -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="bx bx-edit me-2"></i>Informasi Berita
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <!-- Title -->
+                        <div class="mb-3">
+                            <label for="judul" class="form-label">Judul Berita <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control @error('judul') is-invalid @enderror" 
+                                   id="judul" name="judul" value="{{ old('judul') }}" 
+                                   placeholder="Masukkan judul berita..." required>
+                            @error('judul')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <!-- Excerpt -->
+                        <div class="mb-3">
+                            <label for="excerpt" class="form-label">Ringkasan <small class="text-muted">(opsional)</small></label>
+                            <textarea class="form-control @error('excerpt') is-invalid @enderror" 
+                                      id="excerpt" name="excerpt" rows="3" 
+                                      placeholder="Ringkasan singkat berita...">{{ old('excerpt') }}</textarea>
+                            <div class="form-text">Jika kosong, akan otomatis diambil dari konten utama.</div>
+                            @error('excerpt')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <!-- Content -->
+                        <div class="mb-3">
+                            <label for="konten" class="form-label">Konten Berita <span class="text-danger">*</span></label>
+                            <textarea class="form-control @error('konten') is-invalid @enderror" 
+                                      id="konten" name="konten" rows="15" required>{{ old('konten') }}</textarea>
+                            @error('konten')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <!-- Tags -->
+                        <div class="mb-3">
+                            <label for="tags" class="form-label">Tags <small class="text-muted">(opsional)</small></label>
+                            <input type="text" class="form-control @error('tags') is-invalid @enderror" 
+                                   id="tags" name="tags" value="{{ old('tags') }}" 
+                                   placeholder="tag1, tag2, tag3" data-bs-toggle="tooltip" 
+                                   title="Pisahkan tags dengan koma">
+                            <div class="form-text">Pisahkan tags dengan koma (,)</div>
+                            @error('tags')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Featured Image -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="bx bx-image me-2"></i>Gambar Utama
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label for="gambar" class="form-label">Upload Gambar <small class="text-muted">(opsional)</small></label>
+                            <input type="file" class="form-control @error('gambar') is-invalid @enderror" 
+                                   id="gambar" name="gambar" accept="image/*" onchange="previewImage(this)">
+                            <div class="form-text">Format: JPG, PNG, GIF. Maksimal: 2MB</div>
+                            @error('gambar')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <!-- Image Preview -->
+                        <div id="imagePreview" class="d-none">
+                            <div class="border rounded p-2 bg-light">
+                                <img id="preview" src="" alt="Preview" class="img-fluid rounded" style="max-height: 200px;">
+                                <div class="mt-2">
+                                    <button type="button" class="btn btn-sm btn-outline-danger" onclick="removeImage()">
+                                        <i class="bx bx-trash me-1"></i>Hapus Gambar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="col-lg-4">
+                <!-- Publish Settings -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="bx bx-cog me-2"></i>Pengaturan Publikasi
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <!-- Status -->
+                        <div class="mb-3">
+                            <label for="status" class="form-label">Status <span class="text-danger">*</span></label>
+                            <select class="form-select @error('status') is-invalid @enderror" id="status" name="status" required>
+                                <option value="draft" {{ old('status') == 'draft' ? 'selected' : '' }}>Draft</option>
+                                <option value="published" {{ old('status') == 'published' ? 'selected' : '' }}>Dipublikasi</option>
+                                <option value="archived" {{ old('status') == 'archived' ? 'selected' : '' }}>Diarsipkan</option>
+                            </select>
+                            @error('status')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <!-- Publish Date -->
+                        <div class="mb-3" id="publishDateField">
+                            <label for="published_at" class="form-label">Tanggal Publikasi</label>
+                            <input type="datetime-local" class="form-control @error('published_at') is-invalid @enderror" 
+                                   id="published_at" name="published_at" value="{{ old('published_at') }}">
+                            <div class="form-text">Kosongkan untuk publikasi otomatis saat status dipublikasi</div>
+                            @error('published_at')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <!-- Featured -->
+                        <div class="mb-3">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="is_featured" name="is_featured" value="1" {{ old('is_featured') ? 'checked' : '' }}>
+                                <label class="form-check-label" for="is_featured">
+                                    <i class="bx bx-star me-1"></i>Berita Unggulan
+                                </label>
+                            </div>
+                            <div class="form-text">Berita unggulan akan ditampilkan di halaman utama</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category & Lembaga -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="bx bx-category me-2"></i>Kategori & Lembaga
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <!-- Category -->
+                        <div class="mb-3">
+                            <label for="kategori" class="form-label">Kategori <span class="text-danger">*</span></label>
+                            <select class="form-select @error('kategori') is-invalid @enderror" id="kategori" name="kategori" required>
+                                <option value="">Pilih Kategori</option>
+                                <option value="umum" {{ old('kategori') == 'umum' ? 'selected' : '' }}>Berita Umum</option>
+                                <option value="akademik" {{ old('kategori') == 'akademik' ? 'selected' : '' }}>Akademik</option>
+                                <option value="prestasi" {{ old('kategori') == 'prestasi' ? 'selected' : '' }}>Prestasi</option>
+                                <option value="kegiatan" {{ old('kategori') == 'kegiatan' ? 'selected' : '' }}>Kegiatan</option>
+                                <option value="pengumuman" {{ old('kategori') == 'pengumuman' ? 'selected' : '' }}>Pengumuman</option>
+                            </select>
+                            @error('kategori')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <!-- Lembaga -->
+                        @if(count($lembagas) > 0)
+                        <div class="mb-3">
+                            <label for="lembaga_id" class="form-label">Lembaga</label>
+                            <select class="form-select @error('lembaga_id') is-invalid @enderror" id="lembaga_id" name="lembaga_id">
+                                <option value="">Yayasan (Umum)</option>
+                                @foreach($lembagas as $lembaga)
+                                    <option value="{{ $lembaga->id }}" {{ old('lembaga_id') == $lembaga->id ? 'selected' : '' }}>
+                                        {{ $lembaga->nama }}
+                                    </option>
+                                @endforeach
+                            </select>
+                            <div class="form-text">Pilih lembaga atau biarkan kosong untuk berita yayasan</div>
+                            @error('lembaga_id')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+                        @endif
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="card">
+                    <div class="card-body">
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bx bx-save me-1"></i>Simpan Berita
+                            </button>
+                            <a href="{{ route('admin.berita.index') }}" class="btn btn-outline-secondary">
+                                <i class="bx bx-arrow-back me-1"></i>Kembali
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+@endsection
+
+@push('styles')
+<!-- Quill Editor CSS -->
+<link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+<style>
+.ql-editor {
+    min-height: 300px;
+}
+</style>
+@endpush
+
+@push('scripts')
+<!-- Quill Editor JS -->
+<script src="https://cdn.quilljs.com/1.3.6/quill.min.js"></script>
+
+<script>
+// Initialize Quill Editor
+var quill = new Quill('#konten', {
+    theme: 'snow',
+    modules: {
+        toolbar: [
+            [{ 'header': [1, 2, 3, 4, 5, 6, false] }],
+            ['bold', 'italic', 'underline', 'strike'],
+            [{ 'color': [] }, { 'background': [] }],
+            [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+            [{ 'align': [] }],
+            ['blockquote', 'code-block'],
+            ['link', 'image'],
+            ['clean']
+        ]
+    },
+    placeholder: 'Tulis konten berita di sini...'
+});
+
+// Sync Quill content with textarea
+quill.on('text-change', function() {
+    document.querySelector('textarea[name="konten"]').value = quill.root.innerHTML;
+});
+
+// Image preview function
+function previewImage(input) {
+    if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        
+        reader.onload = function(e) {
+            document.getElementById('preview').src = e.target.result;
+            document.getElementById('imagePreview').classList.remove('d-none');
+        }
+        
+        reader.readAsDataURL(input.files[0]);
+    }
+}
+
+// Remove image function
+function removeImage() {
+    document.getElementById('gambar').value = '';
+    document.getElementById('imagePreview').classList.add('d-none');
+}
+
+// Toggle publish date field based on status
+document.getElementById('status').addEventListener('change', function() {
+    const publishDateField = document.getElementById('publishDateField');
+    if (this.value === 'published') {
+        publishDateField.style.display = 'block';
+    } else {
+        publishDateField.style.display = 'none';
+    }
+});
+
+// Auto generate slug from title (optional enhancement)
+document.getElementById('judul').addEventListener('input', function() {
+    // Could add slug generation here if needed
+});
+
+// Initialize tooltips
+document.addEventListener('DOMContentLoaded', function() {
+    var tooltips = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+    var tooltipList = tooltips.map(function(tooltipTriggerEl) {
+        return new bootstrap.Tooltip(tooltipTriggerEl);
+    });
+});
+</script>
+@endpush

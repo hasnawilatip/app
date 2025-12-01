@@ -1,0 +1,1199 @@
+﻿<!DOCTYPE html>
+
+<!-- =========================================================
+* Sneat - Bootstrap 5 HTML Admin Template - Pro | v1.0.0
+==============================================================
+
+* Product Page: https://themeselection.com/products/sneat-bootstrap-html-admin-template/
+* Created by: ThemeSelection
+* License: You must have a valid license purchased in order to legally use the theme for your project.
+* Copyright ThemeSelection (https://themeselection.com)
+
+=========================================================
+ -->
+<!-- beautify ignore:start -->
+<html
+  lang="en"
+  class="light-style layout-menu-fixed"
+  dir="ltr"
+  data-theme="theme-default"
+  data-assets-path="../assets/"
+  data-template="vertical-menu-template-free"
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0"
+    />
+
+    <title>Aplikasi Managemen Madrasah</title>
+
+    <meta name="description" content="" />
+    <meta name="csrf-token" content="D40cynIjK4RbiCvVDZg3r9YjNXVEc1kKZIJIQ0Rz" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="http://127.0.0.1:8000/sneat/assets/img/favicon/favicon.ico" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="http://127.0.0.1:8000/sneat/assets/vendor/fonts/boxicons.css" />
+
+    <link rel="stylesheet" href="http://127.0.0.1:8000/sneat/assets/vendor/css/core.css" class="template-customizer-core-css" />
+    <link rel="stylesheet" href="http://127.0.0.1:8000/sneat/assets/vendor/css/theme-default.css" class="template-customizer-theme-css" />
+    <link rel="stylesheet" href="http://127.0.0.1:8000/sneat/assets/css/demo.css" />
+
+    <link rel="stylesheet" href="http://127.0.0.1:8000/sneat/assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
+    <link rel="stylesheet" href="http://127.0.0.1:8000/sneat/assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
+    <link rel="stylesheet" href="http://127.0.0.1:8000/sneat/assets/vendor/libs/apex-charts/apex-charts.css" />
+
+   
+    <script src="http://127.0.0.1:8000/sneat/assets/vendor/js/helpers.js"></script>
+
+    <!--! Template customizer & Theme config files MUST be included after core stylesheets and helpers.js in the <head> section -->
+    <!--? Config:  Mandatory theme config file contain global vars & default theme options, Set your preferred theme option in this file.  -->
+    <script src="http://127.0.0.1:8000/sneat/assets/js/config.js"></script>
+    <!-- Page specific styles -->
+    <style>
+    /* Modern Scanner Header */
+    .scanner-header { 
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+        color: white; 
+        border-radius: 15px;
+        position: relative;
+        overflow: hidden;
+    }
+    .scanner-header::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+        animation: grain 20s linear infinite;
+    }
+    @keyframes grain { 0% { transform: translateX(0) translateY(0); } 100% { transform: translateX(100px) translateY(100px); } }
+    
+    /* Modern Cards */
+    .modern-card {
+        border: none;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        backdrop-filter: blur(10px);
+    }
+    .modern-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    }
+    
+    /* Scanner Container */
+    .scanner-container {
+        background: linear-gradient(145deg, #f8f9ff 0%, #e8f4f8 100%);
+        border-radius: 20px;
+        padding: 2rem;
+        position: relative;
+    }
+    #qr-reader { 
+        border-radius: 15px; 
+        overflow: hidden;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        margin: 0 auto;
+    }
+    
+    /* Modern Buttons */
+    .btn-modern {
+        border-radius: 50px;
+        padding: 12px 32px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .btn-modern::before {
+        content: '';
+        position: absolute;
+        top: 0; left: -100%; right: 0; bottom: 0;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+        transition: left 0.6s;
+    }
+    .btn-modern:hover::before { left: 100%; }
+    .btn-modern:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,0,0,0.2); }
+    
+    /* Stats Grid Modern */
+    .stats-grid { 
+        display: grid; 
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+        gap: 1.5rem; 
+    }
+    .stat-card {
+        background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+        border: 1px solid rgba(255,255,255,0.2);
+        border-radius: 15px;
+        padding: 1.5rem;
+        text-align: center;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+    }
+    .stat-card::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%; height: 3px;
+        background: linear-gradient(90deg, var(--stat-color, #6c757d), transparent);
+        transition: width 0.3s;
+    }
+    .stat-card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+    .stat-card:hover::before { width: 100%; }
+    
+    .stat-card.info::before { --stat-color: #17a2b8; }
+    .stat-card.warning::before { --stat-color: #ffc107; }
+    .stat-card.success::before { --stat-color: #28a745; }
+    
+    /* Activity Feed Modern */
+    .activity-item { 
+        padding: 1rem;
+        border-radius: 10px;
+        margin-bottom: 0.5rem;
+        background: rgba(255,255,255,0.7);
+        border-left: 4px solid #e9ecef;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        backdrop-filter: blur(5px);
+    }
+    .activity-item:hover {
+        background: rgba(255,255,255,0.9);
+        border-left-color: #007bff;
+        transform: translateX(5px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    /* Scan Result Modern */
+    .scan-result-modern {
+        border-radius: 15px;
+        padding: 1.5rem;
+        margin: 1.5rem 0;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255,255,255,0.2);
+        animation: slideIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    @keyframes slideIn {
+        from { opacity: 0; transform: translateY(-20px) scale(0.95); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    
+    /* Badge Modern */
+    .badge-modern {
+        border-radius: 20px;
+        padding: 8px 16px;
+        font-weight: 500;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255,255,255,0.2);
+    }
+    
+    /* Pulse Animation */
+    .pulse { animation: pulse 2s infinite; }
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+        .modern-card { margin-bottom: 1rem; }
+        .scanner-container { padding: 1rem; }
+        .stats-grid { grid-template-columns: 1fr; }
+    }
+</style>
+  <link rel='stylesheet' type='text/css' property='stylesheet' href='/_debugbar/assets/stylesheets?v=1753192890' data-turbolinks-eval='false' data-turbo-eval='false'><script src='/_debugbar/assets/javascript?v=1753192890' data-turbolinks-eval='false' data-turbo-eval='false'></script><script data-turbo-eval='false'>jQuery.noConflict(true);</script>
+<script> Sfdump = window.Sfdump || (function (doc) { doc.documentElement.classList.add('sf-js-enabled'); var rxEsc = /([.*+?^${}()|\[\]\/\\])/g, idRx = /\bsf-dump-\d+-ref[012]\w+\b/, keyHint = 0 <= navigator.platform.toUpperCase().indexOf('MAC') ? 'Cmd' : 'Ctrl', addEventListener = function (e, n, cb) { e.addEventListener(n, cb, false); }; if (!doc.addEventListener) { addEventListener = function (element, eventName, callback) { element.attachEvent('on' + eventName, function (e) { e.preventDefault = function () {e.returnValue = false;}; e.target = e.srcElement; callback(e); }); }; } function toggle(a, recursive) { var s = a.nextSibling || {}, oldClass = s.className, arrow, newClass; if (/\bsf-dump-compact\b/.test(oldClass)) { arrow = '▼'; newClass = 'sf-dump-expanded'; } else if (/\bsf-dump-expanded\b/.test(oldClass)) { arrow = '▶'; newClass = 'sf-dump-compact'; } else { return false; } if (doc.createEvent && s.dispatchEvent) { var event = doc.createEvent('Event'); event.initEvent('sf-dump-expanded' === newClass ? 'sfbeforedumpexpand' : 'sfbeforedumpcollapse', true, false); s.dispatchEvent(event); } a.lastChild.innerHTML = arrow; s.className = s.className.replace(/\bsf-dump-(compact|expanded)\b/, newClass); if (recursive) { try { a = s.querySelectorAll('.'+oldClass); for (s = 0; s < a.length; ++s) { if (-1 == a[s].className.indexOf(newClass)) { a[s].className = newClass; a[s].previousSibling.lastChild.innerHTML = arrow; } } } catch (e) { } } return true; }; function collapse(a, recursive) { var s = a.nextSibling || {}, oldClass = s.className; if (/\bsf-dump-expanded\b/.test(oldClass)) { toggle(a, recursive); return true; } return false; }; function expand(a, recursive) { var s = a.nextSibling || {}, oldClass = s.className; if (/\bsf-dump-compact\b/.test(oldClass)) { toggle(a, recursive); return true; } return false; }; function collapseAll(root) { var a = root.querySelector('a.sf-dump-toggle'); if (a) { collapse(a, true); expand(a); return true; } return false; } function reveal(node) { var previous, parents = []; while ((node = node.parentNode || {}) && (previous = node.previousSibling) && 'A' === previous.tagName) { parents.push(previous); } if (0 !== parents.length) { parents.forEach(function (parent) { expand(parent); }); return true; } return false; } function highlight(root, activeNode, nodes) { resetHighlightedNodes(root); Array.from(nodes||[]).forEach(function (node) { if (!/\bsf-dump-highlight\b/.test(node.className)) { node.className = node.className + ' sf-dump-highlight'; } }); if (!/\bsf-dump-highlight-active\b/.test(activeNode.className)) { activeNode.className = activeNode.className + ' sf-dump-highlight-active'; } } function resetHighlightedNodes(root) { Array.from(root.querySelectorAll('.sf-dump-str, .sf-dump-key, .sf-dump-public, .sf-dump-protected, .sf-dump-private')).forEach(function (strNode) { strNode.className = strNode.className.replace(/\bsf-dump-highlight\b/, ''); strNode.className = strNode.className.replace(/\bsf-dump-highlight-active\b/, ''); }); } return function (root, x) { root = doc.getElementById(root); var indentRx = new RegExp('^('+(root.getAttribute('data-indent-pad') || ' ').replace(rxEsc, '\\$1')+')+', 'm'), options = {"maxDepth":1,"maxStringLength":160,"fileLinkFormat":false}, elt = root.getElementsByTagName('A'), len = elt.length, i = 0, s, h, t = []; while (i < len) t.push(elt[i++]); for (i in x) { options[i] = x[i]; } function a(e, f) { addEventListener(root, e, function (e, n) { if ('A' == e.target.tagName) { f(e.target, e); } else if ('A' == e.target.parentNode.tagName) { f(e.target.parentNode, e); } else { n = /\bsf-dump-ellipsis\b/.test(e.target.className) ? e.target.parentNode : e.target; if ((n = n.nextElementSibling) && 'A' == n.tagName) { if (!/\bsf-dump-toggle\b/.test(n.className)) { n = n.nextElementSibling || n; } f(n, e, true); } } }); }; function isCtrlKey(e) { return e.ctrlKey || e.metaKey; } function xpathString(str) { var parts = str.match(/[^'"]+|['"]/g).map(function (part) { if ("'" == part) { return '"\'"'; } if ('"' == part) { return "'\"'"; } return "'" + part + "'"; }); return "concat(" + parts.join(",") + ", '')"; } function xpathHasClass(className) { return "contains(concat(' ', normalize-space(@class), ' '), ' " + className +" ')"; } a('mouseover', function (a, e, c) { if (c) { e.target.style.cursor = "pointer"; } }); a('click', function (a, e, c) { if (/\bsf-dump-toggle\b/.test(a.className)) { e.preventDefault(); if (!toggle(a, isCtrlKey(e))) { var r = doc.getElementById(a.getAttribute('href').slice(1)), s = r.previousSibling, f = r.parentNode, t = a.parentNode; t.replaceChild(r, a); f.replaceChild(a, s); t.insertBefore(s, r); f = f.firstChild.nodeValue.match(indentRx); t = t.firstChild.nodeValue.match(indentRx); if (f && t && f[0] !== t[0]) { r.innerHTML = r.innerHTML.replace(new RegExp('^'+f[0].replace(rxEsc, '\\$1'), 'mg'), t[0]); } if (/\bsf-dump-compact\b/.test(r.className)) { toggle(s, isCtrlKey(e)); } } if (c) { } else if (doc.getSelection) { try { doc.getSelection().removeAllRanges(); } catch (e) { doc.getSelection().empty(); } } else { doc.selection.empty(); } } else if (/\bsf-dump-str-toggle\b/.test(a.className)) { e.preventDefault(); e = a.parentNode.parentNode; e.className = e.className.replace(/\bsf-dump-str-(expand|collapse)\b/, a.parentNode.className); } }); elt = root.getElementsByTagName('SAMP'); len = elt.length; i = 0; while (i < len) t.push(elt[i++]); len = t.length; for (i = 0; i < len; ++i) { elt = t[i]; if ('SAMP' == elt.tagName) { a = elt.previousSibling || {}; if ('A' != a.tagName) { a = doc.createElement('A'); a.className = 'sf-dump-ref'; elt.parentNode.insertBefore(a, elt); } else { a.innerHTML += ' '; } a.title = (a.title ? a.title+'\n[' : '[')+keyHint+'+click] Expand all children'; a.innerHTML += elt.className == 'sf-dump-compact' ? '<span>▶</span>' : '<span>▼</span>'; a.className += ' sf-dump-toggle'; x = 1; if ('sf-dump' != elt.parentNode.className) { x += elt.parentNode.getAttribute('data-depth')/1; } } else if (/\bsf-dump-ref\b/.test(elt.className) && (a = elt.getAttribute('href'))) { a = a.slice(1); elt.className += ' sf-dump-hover'; elt.className += ' '+a; if (/[\[{]$/.test(elt.previousSibling.nodeValue)) { a = a != elt.nextSibling.id && doc.getElementById(a); try { s = a.nextSibling; elt.appendChild(a); s.parentNode.insertBefore(a, s); if (/^[@#]/.test(elt.innerHTML)) { elt.innerHTML += ' <span>▶</span>'; } else { elt.innerHTML = '<span>▶</span>'; elt.className = 'sf-dump-ref'; } elt.className += ' sf-dump-toggle'; } catch (e) { if ('&' == elt.innerHTML.charAt(0)) { elt.innerHTML = '…'; elt.className = 'sf-dump-ref'; } } } } } if (doc.evaluate && Array.from && root.children.length > 1) { root.setAttribute('tabindex', 0); SearchState = function () { this.nodes = []; this.idx = 0; }; SearchState.prototype = { next: function () { if (this.isEmpty()) { return this.current(); } this.idx = this.idx < (this.nodes.length - 1) ? this.idx + 1 : 0; return this.current(); }, previous: function () { if (this.isEmpty()) { return this.current(); } this.idx = this.idx > 0 ? this.idx - 1 : (this.nodes.length - 1); return this.current(); }, isEmpty: function () { return 0 === this.count(); }, current: function () { if (this.isEmpty()) { return null; } return this.nodes[this.idx]; }, reset: function () { this.nodes = []; this.idx = 0; }, count: function () { return this.nodes.length; }, }; function showCurrent(state) { var currentNode = state.current(), currentRect, searchRect; if (currentNode) { reveal(currentNode); highlight(root, currentNode, state.nodes); if ('scrollIntoView' in currentNode) { currentNode.scrollIntoView(true); currentRect = currentNode.getBoundingClientRect(); searchRect = search.getBoundingClientRect(); if (currentRect.top < (searchRect.top + searchRect.height)) { window.scrollBy(0, -(searchRect.top + searchRect.height + 5)); } } } counter.textContent = (state.isEmpty() ? 0 : state.idx + 1) + ' of ' + state.count(); } var search = doc.createElement('div'); search.className = 'sf-dump-search-wrapper sf-dump-search-hidden'; search.innerHTML = ' <input type="text" class="sf-dump-search-input"> <span class="sf-dump-search-count">0 of 0<\/span> <button type="button" class="sf-dump-search-input-previous" tabindex="-1"> <svg viewBox="0 0 1792 1792" xmlns="http://www.w3.org/2000/svg"><path d="M1683 1331l-166 165q-19 19-45 19t-45-19L896 965l-531 531q-19 19-45 19t-45-19l-166-165q-19-19-19-45.5t19-45.5l742-741q19-19 45-19t45 19l742 741q19 19 19 45.5t-19 45.5z"\/><\/svg> <\/button> <button type="button" class="sf-dump-search-input-next" tabindex="-1"> <svg viewBox="0 0 1792 1792" xmlns="http://www.w3.org/2000/svg"><path d="M1683 808l-742 741q-19 19-45 19t-45-19L109 808q-19-19-19-45.5t19-45.5l166-165q19-19 45-19t45 19l531 531 531-531q19-19 45-19t45 19l166 165q19 19 19 45.5t-19 45.5z"\/><\/svg> <\/button> '; root.insertBefore(search, root.firstChild); var state = new SearchState(); var searchInput = search.querySelector('.sf-dump-search-input'); var counter = search.querySelector('.sf-dump-search-count'); var searchInputTimer = 0; var previousSearchQuery = ''; addEventListener(searchInput, 'keyup', function (e) { var searchQuery = e.target.value; /* Don't perform anything if the pressed key didn't change the query */ if (searchQuery === previousSearchQuery) { return; } previousSearchQuery = searchQuery; clearTimeout(searchInputTimer); searchInputTimer = setTimeout(function () { state.reset(); collapseAll(root); resetHighlightedNodes(root); if ('' === searchQuery) { counter.textContent = '0 of 0'; return; } var classMatches = [ "sf-dump-str", "sf-dump-key", "sf-dump-public", "sf-dump-protected", "sf-dump-private", ].map(xpathHasClass).join(' or '); var xpathResult = doc.evaluate('.//span[' + classMatches + '][contains(translate(child::text(), ' + xpathString(searchQuery.toUpperCase()) + ', ' + xpathString(searchQuery.toLowerCase()) + '), ' + xpathString(searchQuery.toLowerCase()) + ')]', root, null, XPathResult.ORDERED_NODE_ITERATOR_TYPE, null); while (node = xpathResult.iterateNext()) state.nodes.push(node); showCurrent(state); }, 400); }); Array.from(search.querySelectorAll('.sf-dump-search-input-next, .sf-dump-search-input-previous')).forEach(function (btn) { addEventListener(btn, 'click', function (e) { e.preventDefault(); -1 !== e.target.className.indexOf('next') ? state.next() : state.previous(); searchInput.focus(); collapseAll(root); showCurrent(state); }) }); addEventListener(root, 'keydown', function (e) { var isSearchActive = !/\bsf-dump-search-hidden\b/.test(search.className); if ((114 === e.keyCode && !isSearchActive) || (isCtrlKey(e) && 70 === e.keyCode)) { /* F3 or CMD/CTRL + F */ if (70 === e.keyCode && document.activeElement === searchInput) { /* * If CMD/CTRL + F is hit while having focus on search input, * the user probably meant to trigger browser search instead. * Let the browser execute its behavior: */ return; } e.preventDefault(); search.className = search.className.replace(/\bsf-dump-search-hidden\b/, ''); searchInput.focus(); } else if (isSearchActive) { if (27 === e.keyCode) { /* ESC key */ search.className += ' sf-dump-search-hidden'; e.preventDefault(); resetHighlightedNodes(root); searchInput.value = ''; } else if ( (isCtrlKey(e) && 71 === e.keyCode) /* CMD/CTRL + G */ || 13 === e.keyCode /* Enter */ || 114 === e.keyCode /* F3 */ ) { e.preventDefault(); e.shiftKey ? state.previous() : state.next(); collapseAll(root); showCurrent(state); } } }); } if (0 >= options.maxStringLength) { return; } try { elt = root.querySelectorAll('.sf-dump-str'); len = elt.length; i = 0; t = []; while (i < len) t.push(elt[i++]); len = t.length; for (i = 0; i < len; ++i) { elt = t[i]; s = elt.innerText || elt.textContent; x = s.length - options.maxStringLength; if (0 < x) { h = elt.innerHTML; elt[elt.innerText ? 'innerText' : 'textContent'] = s.substring(0, options.maxStringLength); elt.className += ' sf-dump-str-collapse'; elt.innerHTML = '<span class=sf-dump-str-collapse>'+h+'<a class="sf-dump-ref sf-dump-str-toggle" title="Collapse"> ◀</a></span>'+ '<span class=sf-dump-str-expand>'+elt.innerHTML+'<a class="sf-dump-ref sf-dump-str-toggle" title="'+x+' remaining characters"> ▶</a></span>'; } } } catch (e) { } }; })(document); </script><style> .sf-js-enabled .phpdebugbar pre.sf-dump .sf-dump-compact, .sf-js-enabled .sf-dump-str-collapse .sf-dump-str-collapse, .sf-js-enabled .sf-dump-str-expand .sf-dump-str-expand { display: none; } .sf-dump-hover:hover { background-color: #B729D9; color: #FFF !important; border-radius: 2px; } .phpdebugbar pre.sf-dump { display: block; white-space: pre; padding: 5px; overflow: initial !important; } .phpdebugbar pre.sf-dump:after { content: ""; visibility: hidden; display: block; height: 0; clear: both; } .phpdebugbar pre.sf-dump .sf-dump-ellipsization { display: inline-flex; } .phpdebugbar pre.sf-dump a { text-decoration: none; cursor: pointer; border: 0; outline: none; color: inherit; } .phpdebugbar pre.sf-dump img { max-width: 50em; max-height: 50em; margin: .5em 0 0 0; padding: 0; background: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAAAAAA6mKC9AAAAHUlEQVQY02O8zAABilCaiQEN0EeA8QuUcX9g3QEAAjcC5piyhyEAAAAASUVORK5CYII=) #D3D3D3; } .phpdebugbar pre.sf-dump .sf-dump-ellipsis { text-overflow: ellipsis; white-space: nowrap; overflow: hidden; } .phpdebugbar pre.sf-dump .sf-dump-ellipsis-tail { flex-shrink: 0; } .phpdebugbar pre.sf-dump code { display:inline; padding:0; background:none; } .sf-dump-public.sf-dump-highlight, .sf-dump-protected.sf-dump-highlight, .sf-dump-private.sf-dump-highlight, .sf-dump-str.sf-dump-highlight, .sf-dump-key.sf-dump-highlight { background: rgba(111, 172, 204, 0.3); border: 1px solid #7DA0B1; border-radius: 3px; } .sf-dump-public.sf-dump-highlight-active, .sf-dump-protected.sf-dump-highlight-active, .sf-dump-private.sf-dump-highlight-active, .sf-dump-str.sf-dump-highlight-active, .sf-dump-key.sf-dump-highlight-active { background: rgba(253, 175, 0, 0.4); border: 1px solid #ffa500; border-radius: 3px; } .phpdebugbar pre.sf-dump .sf-dump-search-hidden { display: none !important; } .phpdebugbar pre.sf-dump .sf-dump-search-wrapper { font-size: 0; white-space: nowrap; margin-bottom: 5px; display: flex; position: -webkit-sticky; position: sticky; top: 5px; } .phpdebugbar pre.sf-dump .sf-dump-search-wrapper > * { vertical-align: top; box-sizing: border-box; height: 21px; font-weight: normal; border-radius: 0; background: #FFF; color: #757575; border: 1px solid #BBB; } .phpdebugbar pre.sf-dump .sf-dump-search-wrapper > input.sf-dump-search-input { padding: 3px; height: 21px; font-size: 12px; border-right: none; border-top-left-radius: 3px; border-bottom-left-radius: 3px; color: #000; min-width: 15px; width: 100%; } .phpdebugbar pre.sf-dump .sf-dump-search-wrapper > .sf-dump-search-input-next, .phpdebugbar pre.sf-dump .sf-dump-search-wrapper > .sf-dump-search-input-previous { background: #F2F2F2; outline: none; border-left: none; font-size: 0; line-height: 0; } .phpdebugbar pre.sf-dump .sf-dump-search-wrapper > .sf-dump-search-input-next { border-top-right-radius: 3px; border-bottom-right-radius: 3px; } .phpdebugbar pre.sf-dump .sf-dump-search-wrapper > .sf-dump-search-input-next > svg, .phpdebugbar pre.sf-dump .sf-dump-search-wrapper > .sf-dump-search-input-previous > svg { pointer-events: none; width: 12px; height: 12px; } .phpdebugbar pre.sf-dump .sf-dump-search-wrapper > .sf-dump-search-count { display: inline-block; padding: 0 5px; margin: 0; border-left: none; line-height: 21px; font-size: 12px; }.phpdebugbar pre.sf-dump, .phpdebugbar pre.sf-dump .sf-dump-default{word-wrap: break-word; white-space: pre-wrap; word-break: normal}.phpdebugbar pre.sf-dump .sf-dump-num{font-weight:bold; color:#1299DA}.phpdebugbar pre.sf-dump .sf-dump-const{font-weight:bold}.phpdebugbar pre.sf-dump .sf-dump-str{font-weight:bold; color:#3A9B26}.phpdebugbar pre.sf-dump .sf-dump-note{color:#1299DA}.phpdebugbar pre.sf-dump .sf-dump-ref{color:#7B7B7B}.phpdebugbar pre.sf-dump .sf-dump-public{color:#000000}.phpdebugbar pre.sf-dump .sf-dump-protected{color:#000000}.phpdebugbar pre.sf-dump .sf-dump-private{color:#000000}.phpdebugbar pre.sf-dump .sf-dump-meta{color:#B729D9}.phpdebugbar pre.sf-dump .sf-dump-key{color:#3A9B26}.phpdebugbar pre.sf-dump .sf-dump-index{color:#1299DA}.phpdebugbar pre.sf-dump .sf-dump-ellipsis{color:#A0A000}.phpdebugbar pre.sf-dump .sf-dump-ns{user-select:none;}.phpdebugbar pre.sf-dump .sf-dump-ellipsis-note{color:#1299DA}.phpdebugbar[data-theme='dark'] pre.sf-dump, pre.sf-dump .sf-dump-default{background-color:#18171B; color:#FF8400; line-height:1.2em; font:12px Menlo, Monaco, Consolas, monospace; word-wrap: break-word; white-space: pre-wrap; position:relative; z-index:99999; word-break: break-all}.phpdebugbar[data-theme='dark'] pre.sf-dump .sf-dump-num{font-weight:bold; color:#1299DA}.phpdebugbar[data-theme='dark'] pre.sf-dump .sf-dump-const{font-weight:bold}.phpdebugbar[data-theme='dark'] pre.sf-dump .sf-dump-str{font-weight:bold; color:#56DB3A}.phpdebugbar[data-theme='dark'] pre.sf-dump .sf-dump-note{color:#1299DA}.phpdebugbar[data-theme='dark'] pre.sf-dump .sf-dump-ref{color:#A0A0A0}.phpdebugbar[data-theme='dark'] pre.sf-dump .sf-dump-public{color:#FFFFFF}.phpdebugbar[data-theme='dark'] pre.sf-dump .sf-dump-protected{color:#FFFFFF}.phpdebugbar[data-theme='dark'] pre.sf-dump .sf-dump-private{color:#FFFFFF}.phpdebugbar[data-theme='dark'] pre.sf-dump .sf-dump-meta{color:#B729D9}.phpdebugbar[data-theme='dark'] pre.sf-dump .sf-dump-key{color:#56DB3A}.phpdebugbar[data-theme='dark'] pre.sf-dump .sf-dump-index{color:#1299DA}.phpdebugbar[data-theme='dark'] pre.sf-dump .sf-dump-ellipsis{color:#FF8400}.phpdebugbar[data-theme='dark'] pre.sf-dump .sf-dump-ns{user-select:none;}.phpdebugbar[data-theme='dark'] pre.sf-dump .sf-dump-ellipsis-note{color:#1299DA}</style>
+</head>
+
+  <body>
+    <div class="container-fluid">
+    <!-- Modern Header -->
+    <div class="card modern-card mb-4">
+        <div class="card-body scanner-header text-center py-5">
+            <div class="position-relative z-index-1">
+                <h1 class="mb-3"><i class="bx bx-qr-scan me-3" style="font-size: 2rem;"></i>YAYASAN PONPES FAJRUL HIDAYAH AL-MA'ARIF BATUJAI</h1>
+                <p class="mb-4 fs-5 opacity-90">Sistem Absensi Gerbang Terpadu - 1 Perangkat untuk 3 Lembaga</p>
+                <div class="d-flex justify-content-center gap-3 flex-wrap">
+                    <span class="badge badge-modern bg-success pulse" id="connectionStatus">
+                        <i class="bx bx-wifi me-1"></i> Online
+                    </span>
+                    <span class="badge badge-modern bg-primary" id="currentTime">
+                        <i class="bx bx-time me-1"></i> --:--:--
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Scanner Section -->
+        <div class="col-lg-6">
+            <div class="card modern-card h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="avatar-sm bg-primary rounded-circle d-flex align-items-center justify-content-center me-3">
+                            <i class="bx bx-scan text-white fs-4"></i>
+                        </div>
+                        <div>
+                            <h5 class="mb-1">QR Code Scanner</h5>
+                            <small class="text-muted">Scan QR code untuk absensi</small>
+                        </div>
+                    </div>
+                    
+                    <div class="scanner-container mb-4">
+                        <div id="qr-reader" style="max-width: 350px;"></div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <button id="start-scan" class="btn btn-success btn-modern me-2" onclick="handleStartScan(); return false;">
+                            <i class="bx bx-play me-2"></i> Mulai Scan
+                        </button>
+                        <button id="stop-scan" class="btn btn-danger btn-modern" style="display:none" onclick="stopScanning(); return false;">
+                            <i class="bx bx-stop me-2"></i> Stop Scan
+                        </button>
+                        
+                        <!-- Debug Test Button -->
+                        <button id="test-btn" class="btn btn-info btn-sm ms-3" onclick="testButton(); return false;">
+                            🧪 Test Debug
+                        </button>
+                    </div>
+                    
+                    <div id="scan-result" class="scan-result scan-result-modern" style="display: none;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics & Activity -->
+        <div class="col-lg-6">
+            <!-- Statistics Card -->
+            <div class="card modern-card mb-4">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="avatar-sm bg-warning rounded-circle d-flex align-items-center justify-content-center me-3">
+                            <i class="bx bx-bar-chart text-white fs-4"></i>
+                        </div>
+                        <div>
+                            <h5 class="mb-1">Statistik Hari Ini</h5>
+                            <small class="text-muted">Data real-time absensi</small>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card info">
+                            <div class="mb-2">
+                                <i class="bx bx-building text-info fs-2"></i>
+                            </div>
+                            <h3 class="text-info mb-1" id="stat-1-total">0</h3>
+                            <small class="text-muted">MI - Madrasah Ibtidaiyah</small>
+                        </div>
+                        <div class="stat-card warning">
+                            <div class="mb-2">
+                                <i class="bx bx-graduation text-warning fs-2"></i>
+                            </div>
+                            <h3 class="text-warning mb-1" id="stat-2-total">0</h3>
+                            <small class="text-muted">MTs - Madrasah Tsanawiyah</small>
+                        </div>
+                        <div class="stat-card success">
+                            <div class="mb-2">
+                                <i class="bx bx-medal text-success fs-2"></i>
+                            </div>
+                            <h3 class="text-success mb-1" id="stat-3-total">0</h3>
+                            <small class="text-muted">MA - Madrasah Aliyah</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity Feed Card -->
+            <div class="card modern-card">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="avatar-sm bg-info rounded-circle d-flex align-items-center justify-content-center me-3">
+                            <i class="bx bx-time text-white fs-4"></i>
+                        </div>
+                        <div>
+                            <h5 class="mb-1">Aktivitas Terkini</h5>
+                            <small class="text-muted">Log scan terbaru</small>
+                        </div>
+                    </div>
+                    
+                    <div id="activity-feed" class="activity-feed" style="max-height: 300px; overflow-y: auto;">
+                        <div class="text-center text-muted py-4">
+                            <i class="bx bx-time-five fs-1 mb-3 d-block opacity-50"></i>
+                            <p class="mb-0">Menunggu aktivitas scan...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+    
+    <!-- Core JS -->
+    <script src="http://127.0.0.1:8000/sneat/assets/vendor/libs/jquery/jquery.js"></script>
+    <script src="http://127.0.0.1:8000/sneat/assets/vendor/libs/popper/popper.js"></script>
+    <script src="http://127.0.0.1:8000/sneat/assets/vendor/js/bootstrap.js"></script>
+    <script src="http://127.0.0.1:8000/sneat/assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
+    
+    <!-- Main JS -->
+    <script src="http://127.0.0.1:8000/sneat/assets/js/main.js"></script>
+    
+    <!-- Page specific scripts -->
+    <script>
+console.log('🚀 SIMPLIFIED SCANNER SCRIPT LOADING...');
+
+// Global variables
+let html5QrcodeScanner;
+let isScanning = false;
+
+// ULTRA SIMPLE FUNCTIONS - JUST ALERT
+function testButton() {
+    alert('🧪 testButton() WORKS! JavaScript is functional!');
+    console.log('✅ testButton called successfully');
+}
+
+function handleStartScan() {
+    alert('🎯 handleStartScan() WORKS! Button onclick is functional!');
+    console.log('✅ handleStartScan called successfully');
+    
+    // Simple visual feedback
+    const btn = document.getElementById('start-scan');
+    if (btn) {
+        btn.innerHTML = '⏳ Loading...';
+        btn.disabled = true;
+        console.log('✅ Button state changed');
+        
+        setTimeout(() => {
+            btn.innerHTML = '<i class="bx bx-play me-2"></i> Mulai Scan';
+            btn.disabled = false;
+            alert('✅ Button reset completed!');
+        }, 2000);
+    }
+}
+        
+        // Simulate loading for 3 seconds
+        setTimeout(() => {
+            startBtn.style.display = 'none';
+            stopBtn.style.display = 'inline-block';
+            isScanning = true;
+            alert('✅ Scanner simulation started - buttons changed successfully!');
+        }, 1500);
+    } else {
+        alert('❌ Error: Buttons tidak ditemukan!');
+        console.error('❌ Buttons not found:', { startBtn, stopBtn });
+    }
+}
+
+function stopScanning() {
+    alert('🛑 Stop Scanning: Function berhasil dipanggil!');
+    console.log('✅ stopScanning() called successfully');
+    
+    const startBtn = document.getElementById('start-scan');
+    const stopBtn = document.getElementById('stop-scan');
+    
+    if (startBtn && stopBtn) {
+        startBtn.innerHTML = '<i class="bx bx-play me-2"></i> Mulai Scan';
+        startBtn.disabled = false;
+        startBtn.style.display = 'inline-block';
+        stopBtn.style.display = 'none';
+        isScanning = false;
+        alert('✅ Scanner stopped - buttons reset successfully!');
+    }
+}
+
+// MAKE FUNCTIONS GLOBAL
+window.testButton = testButton;
+window.handleStartScan = handleStartScan;
+window.stopScanning = stopScanning;
+
+// TIME UPDATE FUNCTION
+function updateCurrentTime() {
+    const timeElement = document.getElementById('currentTime');
+    if (timeElement) {
+        const now = new Date();
+        const timeString = now.toLocaleTimeString('id-ID');
+        timeElement.innerHTML = '<i class="bx bx-time me-1"></i> ' + timeString;
+    }
+}
+
+// INITIALIZE ON PAGE LOAD
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('✅ Page loaded - initializing simplified scanner...');
+    
+    // Check buttons
+    const startBtn = document.getElementById('start-scan');
+    const stopBtn = document.getElementById('stop-scan');
+    
+    if (startBtn) {
+        console.log('✅ Start button found:', startBtn.id);
+        console.log('  - onclick attribute:', startBtn.getAttribute('onclick'));
+        
+        // Add additional event listener as backup
+        startBtn.addEventListener('click', function(e) {
+            console.log('✅ Start button clicked via addEventListener');
+            if (!startBtn.getAttribute('onclick')) {
+                handleStartScan(); // Fallback if onclick not working
+            }
+        });
+    } else {
+        console.error('❌ Start button NOT found!');
+        alert('ERROR: Start button tidak ditemukan!');
+    }
+    
+    if (stopBtn) {
+        console.log('✅ Stop button found:', stopBtn.id);
+        stopBtn.addEventListener('click', function(e) {
+            console.log('✅ Stop button clicked via addEventListener');
+            if (!stopBtn.getAttribute('onclick')) {
+                stopScanning(); // Fallback if onclick not working
+            }
+        });
+    } else {
+        console.error('❌ Stop button NOT found!');
+    }
+    
+    // Start time updates
+    updateCurrentTime();
+    setInterval(updateCurrentTime, 1000);
+    
+    console.log('✅ Simplified initialization complete');
+});
+
+// ERROR HANDLER
+window.addEventListener('error', function(e) {
+    console.error('🚨 JavaScript Error:', e.message, 'at line', e.lineno);
+    alert('JavaScript Error: ' + e.message);
+});
+
+console.log('✅ SIMPLIFIED SCANNER SCRIPT LOADED!');
+
+// Multiple CDN sources for reliability
+const cdnSources = [
+    'https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/minified/html5-qrcode.min.js',
+    'https://unpkg.com/html5-qrcode@2.3.8/minified/html5-qrcode.min.js',
+    'https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js'
+];
+
+function loadQRLibrary(index = 0) {
+    if (index >= cdnSources.length) {
+        showAlert('Library QR Scanner tidak dapat dimuat. Periksa koneksi internet dan refresh halaman.', 'danger');
+        return;
+    }
+    
+    loadingAttempts++;
+    const currentCdn = cdnSources[index];
+    console.log(`🔄 Loading attempt ${loadingAttempts}: ${currentCdn.split('/')[2]}...`);
+    
+    const script = document.createElement('script');
+    script.src = currentCdn;
+    
+    script.onload = function() {
+        console.log(`✅ Library loaded from: ${currentCdn.split('/')[2]}`);
+        
+        // Test if Html5Qrcode is actually available after loading
+        setTimeout(() => {
+            if (typeof Html5Qrcode !== 'undefined') {
+                libraryLoaded = true;
+                console.log('✅ Html5Qrcode class is available');
+                showAlert('QR Scanner library berhasil dimuat', 'success');
+            } else {
+                console.log('❌ Html5Qrcode class not found after loading');
+                loadQRLibrary(index + 1);
+            }
+        }, 500);
+    };
+    
+    script.onerror = function() {
+        console.log(`❌ Failed to load from: ${currentCdn.split('/')[2]}`);
+        loadQRLibrary(index + 1);
+    };
+    
+    document.head.appendChild(script);
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('🔄 Page loaded, initializing scanner...');
+    
+    // Start loading QR library immediately
+    loadQRLibrary(0);
+    
+    // Pre-check library availability after some delay
+    setTimeout(() => {
+        if (typeof Html5Qrcode !== 'undefined') {
+            console.log('✅ Html5Qrcode library loaded successfully');
+            libraryLoaded = true;
+        } else {
+            console.warn('⚠️ Html5Qrcode library not yet loaded, will continue loading...');
+        }
+    }, 2000);
+    
+    // Setup button event listeners
+    setupEventListeners();
+    
+    // Start real-time updates
+    startRealTimeUpdates();
+    updateCurrentTime();
+});
+
+// Debug function untuk testing
+function testButton() {
+    console.log('🧪 TEST BUTTON CLICKED!');
+    alert('Debug: Test button bekerja dengan baik!');
+    
+    // Test button detection
+    debugButtonStatus();
+    
+    // Test manual event trigger
+    const startBtn = document.getElementById('start-scan');
+    if (startBtn) {
+        console.log('✅ Start button found, manual trigger test...');
+        
+        // Try to trigger click event manually
+        startBtn.dispatchEvent(new Event('click', { bubbles: true }));
+    } else {
+        console.error('❌ Start button not found!');
+        alert('Error: Start button tidak ditemukan!');
+    }
+}
+
+// Global debug checker
+function debugButtonStatus() {
+    console.log('🔍 DEBUG: Checking button status...');
+    
+    const startBtn = document.getElementById('start-scan');
+    const stopBtn = document.getElementById('stop-scan');
+    
+    if (startBtn) {
+        console.log('✅ Start button exists');
+        console.log('  - ID:', startBtn.id);
+        console.log('  - Classes:', startBtn.className);
+        console.log('  - Disabled:', startBtn.disabled);
+        console.log('  - Style display:', startBtn.style.display);
+        console.log('  - Inner HTML:', startBtn.innerHTML);
+    } else {
+        console.error('❌ Start button NOT found!');
+    }
+    
+    if (stopBtn) {
+        console.log('✅ Stop button exists');
+        console.log('  - Disabled:', stopBtn.disabled);
+        console.log('  - Style display:', stopBtn.style.display);
+    } else {
+        console.error('❌ Stop button NOT found!');
+    }
+}
+
+function setupEventListeners() {
+    console.log('🔧 Setting up event listeners...');
+    
+    // Debug: Check if buttons exist first
+    debugButtonStatus();
+    
+    // Start scan button with multiple event binding methods
+    const startBtn = document.getElementById('start-scan');
+    if (startBtn) {
+        console.log('✅ Start button found');
+        
+        // Method 1: addEventListener
+        startBtn.addEventListener('click', function(e) {
+            console.log('🎯 START BUTTON CLICKED (addEventListener)!');
+            e.preventDefault();
+            handleStartScan();
+        });
+        
+        // Method 2: onclick fallback
+        startBtn.onclick = function(e) {
+            console.log('🎯 START BUTTON CLICKED (onclick)!');
+            e.preventDefault();
+            handleStartScan();
+        };
+        
+        console.log('✅ Start button click listener added (double method)');
+    } else {
+        console.error('❌ Start scan button not found!');
+    }
+    
+    // Stop scan button
+    const stopBtn = document.getElementById('stop-scan');
+    if (stopBtn) {
+        console.log('✅ Stop button found');
+        
+        stopBtn.addEventListener('click', function(e) {
+            console.log('🛑 STOP BUTTON CLICKED!');
+            e.preventDefault();
+            stopScanning();
+        });
+        
+        console.log('✅ Stop button click listener added');
+    } else {
+        console.error('❌ Stop scan button not found!');
+    }
+}
+
+function handleStartScan() {
+    console.log('🚀 handleStartScan called');
+    
+    const startBtn = document.getElementById('start-scan');
+    if (startBtn) {
+        // Show immediate feedback
+        startBtn.innerHTML = '<i class="bx bx-loader bx-spin me-2"></i> Memuat Scanner...';
+        startBtn.disabled = true;
+        
+        // Initialize scanner after showing feedback
+        actuallyStartScanning();
+    }
+}
+
+// Make functions globally accessible for onclick handlers
+window.handleStartScan = handleStartScan;
+window.stopScanning = stopScanning;
+window.testButton = testButton;
+window.debugButtonStatus = debugButtonStatus;
+
+// Global error handler
+window.addEventListener('error', function(e) {
+    console.error('🚨 Global JavaScript Error:', e.error);
+    console.error('  - Message:', e.message);
+    console.error('  - File:', e.filename);
+    console.error('  - Line:', e.lineno);
+});
+});
+
+// Separate function to actually start scanning
+function actuallyStartScanning() {
+    console.log('🚀 Actually starting scanner...');
+    
+    const startBtn = document.getElementById('start-scan');
+    
+    // Wait a bit to ensure library is fully loaded
+    setTimeout(() => {
+        if (typeof Html5Qrcode === 'undefined') {
+            console.error('❌ Html5Qrcode library still not loaded after wait');
+            showError('Library QR Scanner tidak dapat dimuat. Periksa koneksi internet dan refresh halaman.');
+            resetButton();
+            return;
+        }
+        
+        if (!html5QrcodeScanner) {
+            console.log('🔄 Scanner not initialized, creating new instance...');
+            const result = initializeScanner();
+            
+            if (!result) {
+                console.error('❌ Failed to initialize scanner');
+                resetButton();
+                return;
+            }
+        }
+        
+        // Proceed with scanning
+        startScanning();
+    }, 500); // Wait 500ms for library to fully load
+}
+
+function resetButton() {
+    const startBtn = document.getElementById('start-scan');
+    if (startBtn) {
+        startBtn.innerHTML = '<i class="bx bx-play me-2"></i> Mulai Scan';
+        startBtn.disabled = false;
+    }
+}
+
+function initializeScanner(retryCount = 0) {
+    console.log('🔄 Initializing HTML5 QR Scanner...');
+    
+    if (retryCount >= maxAttempts) {
+        console.error('❌ Scanner initialization failed after maximum attempts');
+        showError('Gagal menginisialisasi scanner setelah ' + maxAttempts + ' percobaan');
+        resetButton();
+        return false;
+    }
+    
+    // Check if Html5Qrcode is loaded
+    if (typeof Html5Qrcode === 'undefined') {
+        console.warn(`⚠️ Html5Qrcode library not loaded yet (attempt ${retryCount + 1}/${maxAttempts})`);
+        
+        // If library not loaded and this is first attempt, try loading it
+        if (!libraryLoaded && retryCount === 0) {
+            showAlert('Loading QR Scanner library...', 'info');
+            loadQRLibrary(0);
+        }
+        
+        // Retry after delay
+        setTimeout(() => initializeScanner(retryCount + 1), 2000);
+        return false;
+    }
+    
+    // Check if qr-reader element exists
+    const qrReaderElement = document.getElementById("qr-reader");
+    if (!qrReaderElement) {
+        console.error('❌ QR Reader element not found');
+        showError('Element QR Scanner tidak ditemukan.');
+        resetButton();
+        return false;
+    }
+    
+    try {
+        // Clear any existing scanner first
+        if (html5QrcodeScanner) {
+            try {
+                html5QrcodeScanner.stop().catch(() => {
+                    console.log('Previous scanner already stopped');
+                });
+            } catch (e) {
+                console.log('Previous scanner cleanup completed');
+            }
+        }
+        
+        html5QrcodeScanner = new Html5Qrcode("qr-reader");
+        console.log('✅ QR Scanner initialized successfully');
+        return true;
+        
+    } catch (error) {
+        console.error('❌ Error creating QR Scanner:', error);
+        
+        if (retryCount < maxAttempts - 1) {
+            console.log(`🔄 Retrying initialization in 1 second... (${retryCount + 1}/${maxAttempts})`);
+            setTimeout(() => initializeScanner(retryCount + 1), 1000);
+        } else {
+            showError('Gagal membuat QR Scanner: ' + error.message);
+            resetButton();
+        }
+        return false;
+    }
+}
+
+function showAlert(message, type = 'info') {
+    // Create a temporary alert at the top of the page
+    const alertDiv = document.createElement('div');
+    alertDiv.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
+    alertDiv.style.cssText = 'top: 20px; right: 20px; z-index: 9999; max-width: 400px;';
+    alertDiv.innerHTML = `
+        <div class="d-flex align-items-center">
+            <i class="bx bx-info-circle me-2"></i>
+            <span>${message}</span>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    `;
+    
+    document.body.appendChild(alertDiv);
+    
+    // Auto remove after 5 seconds
+    setTimeout(() => {
+        if (alertDiv && alertDiv.parentNode) {
+            alertDiv.remove();
+        }
+    }, 5000);
+    
+    console.log(`Alert (${type}): ${message}`);
+}
+
+function showError(message) {
+    const resultDiv = document.getElementById('scan-result');
+    if (resultDiv) {
+        resultDiv.innerHTML = `
+            <div class="alert alert-danger border-0 shadow-sm">
+                <div class="d-flex align-items-center">
+                    <div class="avatar-sm bg-danger rounded-circle d-flex align-items-center justify-content-center me-3">
+                        <i class="bx bx-x text-white fs-4"></i>
+                    </div>
+                    <div>
+                        <h6 class="mb-1">❌ ERROR</h6>
+                        <p class="mb-0">${message}</p>
+                    </div>
+                </div>
+            </div>
+        `;
+        resultDiv.style.display = 'block';
+    }
+    
+    // Also show in console
+    console.error('Scanner Error:', message);
+}
+
+function startScanning() {
+    console.log('🚀 Starting QR scan...');
+    
+    if (isScanning) {
+        console.log('⚠️ Scanner already running');
+        return;
+    }
+    
+    if (!html5QrcodeScanner) {
+        console.error('❌ QR Scanner not initialized');
+        showError('QR Scanner belum diinisialisasi. Silakan refresh halaman.');
+        resetButton();
+        return;
+    }
+    
+    console.log('📷 Detecting cameras...');
+    
+    // Try to get available cameras first
+    Html5Qrcode.getCameras().then(devices => {
+        console.log('📱 Available cameras:', devices.length);
+        
+        if (devices && devices.length) {
+            // Use first available camera (usually default webcam on PC)
+            const cameraId = devices[0].id;
+            console.log('🎥 Using camera:', devices[0].label || cameraId);
+            
+            html5QrcodeScanner.start(
+                cameraId, // Use specific camera ID for better PC webcam support
+                { 
+                    fps: 10, 
+                    qrbox: { width: 300, height: 300 }, // Slightly larger for PC screens
+                    aspectRatio: 1.0 // Square aspect ratio for QR codes
+                },
+                onScanSuccess,
+                onScanFailure
+            ).then(() => {
+                console.log('✅ Scanner started successfully');
+                isScanning = true;
+                document.getElementById('start-scan').style.display = 'none';
+                document.getElementById('stop-scan').style.display = 'inline-block';
+                hideScanResult();
+            }).catch(err => {
+                console.error('❌ Scanner start error:', err);
+                showError('Gagal memulai scanner: ' + err.message);
+                resetButton();
+                // Try fallback
+                startScanningFallback();
+            });
+        } else {
+            console.log('📷 No cameras found, using fallback');
+            startScanningFallback();
+        }
+    }).catch(err => {
+        console.error('❌ Camera detection error:', err);
+        showError('Gagal mendeteksi kamera: ' + err.message);
+        resetButton();
+        startScanningFallback();
+    });
+}
+
+function startScanningFallback() {
+    console.log('🔄 Using fallback scanner method...');
+    
+    // Fallback method using environment mode
+    html5QrcodeScanner.start(
+        { facingMode: "environment" },
+        { fps: 10, qrbox: { width: 300, height: 300 } },
+        onScanSuccess,
+        onScanFailure
+    ).then(() => {
+        console.log('✅ Fallback scanner started successfully');
+        isScanning = true;
+        document.getElementById('start-scan').style.display = 'none';
+        document.getElementById('stop-scan').style.display = 'inline-block';
+        hideScanResult();
+    }).catch(err => {
+        console.error('❌ Fallback scanner error:', err);
+        showError('Gagal memulai scanner bahkan dengan mode fallback: ' + err.message);
+    });
+}
+
+function stopScanning() {
+    if (!isScanning) return;
+    
+    html5QrcodeScanner.stop().then(() => {
+        isScanning = false;
+        document.getElementById('start-scan').style.display = 'inline-block';
+        document.getElementById('stop-scan').style.display = 'none';
+    }).catch(err => {
+        console.error('Stop error:', err);
+    });
+}
+
+function onScanSuccess(decodedText, decodedResult) {
+    stopScanning();
+    processQRScan(decodedText);
+}
+
+function onScanFailure(error) {
+    // Ignore scan failures
+}
+
+function processQRScan(qrCode) {
+    fetch('/unified-gate/scan', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+        },
+        body: JSON.stringify({ qr_code: qrCode })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            showScanResult(data.data, 'success');
+            updateStatsNow();
+            updateActivityNow();
+        } else {
+            showScanResult({ message: data.message }, data.type || 'error');
+        }
+        setTimeout(startScanning, 3000);
+    })
+    .catch(error => {
+        console.error('Scan error:', error);
+        showScanResult({ message: 'Terjadi kesalahan saat memproses scan' }, 'error');
+        setTimeout(startScanning, 3000);
+    });
+}
+
+function showScanResult(data, type) {
+    const resultDiv = document.getElementById('scan-result');
+    let html = '';
+    
+    if (type === 'success') {
+        html = `<div class="alert alert-success border-0 shadow-sm">
+            <div class="d-flex align-items-center">
+                <div class="avatar-sm bg-success rounded-circle d-flex align-items-center justify-content-center me-3">
+                    <i class="bx bx-check text-white fs-4"></i>
+                </div>
+                <div>
+                    <h6 class="mb-1">✅ BERHASIL</h6>
+                    <p class="mb-0">
+                        <strong>${data.user_name}</strong> (${data.user_type})<br>
+                        <span class="badge bg-primary">${data.lembaga_name}</span><br>
+                        <small class="text-muted">${data.session_type} - ${data.scan_time}</small><br>
+                        <span class="badge bg-success">${data.status_label}</span>
+                    </p>
+                </div>
+            </div>
+        </div>`;
+    } else {
+        const alertClass = type === 'warning' ? 'warning' : 'danger';
+        const icon = type === 'warning' ? 'bx-error-circle' : 'bx-x-circle';
+        const iconBg = type === 'warning' ? 'bg-warning' : 'bg-danger';
+        const title = type === 'warning' ? '⚠️ PERINGATAN' : '❌ GAGAL';
+        
+        html = `<div class="alert alert-${alertClass} border-0 shadow-sm">
+            <div class="d-flex align-items-center">
+                <div class="avatar-sm ${iconBg} rounded-circle d-flex align-items-center justify-content-center me-3">
+                    <i class="bx ${icon} text-white fs-4"></i>
+                </div>
+                <div>
+                    <h6 class="mb-1">${title}</h6>
+                    <p class="mb-0">${data.message}</p>
+                </div>
+            </div>
+        </div>`;
+    }
+    
+    resultDiv.innerHTML = html;
+    resultDiv.style.display = 'block';
+    
+    // Auto hide after 5 seconds
+    setTimeout(() => {
+        resultDiv.style.display = 'none';
+    }, 5000);
+}
+
+function updateActivity() {
+    fetch('/unified-gate/activity')
+        .then(response => response.json())
+        .then(data => {
+            if (data.success && data.data.length > 0) {
+                const feedDiv = document.getElementById('activity-feed');
+                let html = '';
+                
+                data.data.forEach(activity => {
+                    const statusColor = activity.status_color === 'success' ? 'success' : 
+                                      (activity.status_color === 'danger' ? 'danger' : 'warning');
+                    const icon = statusColor === 'success' ? 'bx-check-circle' : 
+                               (statusColor === 'danger' ? 'bx-x-circle' : 'bx-error-circle');
+                    
+                    html += `<div class="activity-item">
+                        <div class="d-flex align-items-center">
+                            <div class="avatar-xs bg-${statusColor} rounded-circle d-flex align-items-center justify-content-center me-3">
+                                <i class="bx ${icon} text-white" style="font-size: 12px;"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h6 class="mb-1">${activity.user_name}</h6>
+                                <div class="d-flex flex-wrap gap-1 mb-1">
+                                    <span class="badge bg-primary text-xs">${activity.lembaga_name}</span>
+                                    <span class="badge bg-info text-xs">${activity.session_type}</span>
+                                    <span class="badge bg-${statusColor} text-xs">${activity.status}</span>
+                                </div>
+                            </div>
+                            <div class="text-end">
+                                <small class="text-muted">${activity.scan_time}</small>
+                            </div>
+                        </div>
+                    </div>`;
+                });
+                
+                feedDiv.innerHTML = html;
+            }
+        })
+        .catch(error => console.error('Activity error:', error));
+}
+
+function updateStats() {
+    fetch('/unified-gate/stats')
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                Object.values(data.data).forEach(lembaga => {
+                    const totalElement = document.getElementById(`stat-${lembaga.id}-total`);
+                    if (totalElement) {
+                        // Add count-up animation
+                        const currentValue = parseInt(totalElement.textContent) || 0;
+                        const newValue = lembaga.total_attendance;
+                        if (newValue !== currentValue) {
+                            animateCounter(totalElement, currentValue, newValue, 1000);
+                        }
+                    }
+                });
+                
+                // Update connection status
+                updateConnectionStatus(true);
+            } else {
+                updateConnectionStatus(false);
+            }
+        })
+        .catch(error => {
+            console.error('Stats error:', error);
+            updateConnectionStatus(false);
+        });
+}
+
+function animateCounter(element, start, end, duration) {
+    const increment = (end - start) / (duration / 16);
+    let current = start;
+    
+    const timer = setInterval(() => {
+        current += increment;
+        if ((increment > 0 && current >= end) || (increment < 0 && current <= end)) {
+            current = end;
+            clearInterval(timer);
+        }
+        element.textContent = Math.floor(current);
+    }, 16);
+}
+
+function updateConnectionStatus(isOnline) {
+    const statusEl = document.getElementById('connectionStatus');
+    if (isOnline) {
+        statusEl.innerHTML = '<i class="bx bx-wifi me-1"></i> Online';
+        statusEl.className = 'badge badge-modern bg-success pulse';
+    } else {
+        statusEl.innerHTML = '<i class="bx bx-wifi-off me-1"></i> Offline';
+        statusEl.className = 'badge badge-modern bg-danger';
+    }
+}
+
+function updateCurrentTime() {
+    const timeElement = document.getElementById('currentTime');
+    if (timeElement) {
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString('id-ID', {
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit'
+        });
+        timeElement.innerHTML = `<i class="bx bx-time me-1"></i> ${timeStr}`;
+    }
+}
+
+function startRealTimeUpdates() {
+    statsInterval = setInterval(updateStats, 10000);
+    activityInterval = setInterval(updateActivity, 5000);
+    timeInterval = setInterval(updateCurrentTime, 1000);
+    
+    updateStats();
+    updateActivity();
+}
+
+function updateStatsNow() { updateStats(); }
+function updateActivityNow() { updateActivity(); }
+
+window.addEventListener('beforeunload', function() {
+    if (statsInterval) clearInterval(statsInterval);
+    if (activityInterval) clearInterval(activityInterval);
+    if (timeInterval) clearInterval(timeInterval);
+    if (isScanning) stopScanning();
+});
+
+// Test function to verify JavaScript is working
+function testButton() {
+    alert('🎉 JavaScript bekerja! Test button berhasil diklik.');
+    console.log('🧪 Test button clicked - JavaScript working fine');
+    
+    // Test DOM access
+    const startBtn = document.getElementById('start-scan');
+    if (startBtn) {
+        console.log('✅ Start button accessible from test function');
+        startBtn.style.backgroundColor = '#28a745';
+        setTimeout(() => {
+            startBtn.style.backgroundColor = '';
+        }, 1000);
+    } else {
+        console.error('❌ Start button not accessible from test function');
+    }
+}
+
+// Additional debugging info
+console.log('✅ ULTRA SIMPLIFIED SCANNER LOADED - ONCLICK SHOULD WORK!');
+</script>
+  <script type="text/javascript">
+var phpdebugbar = new PhpDebugBar.DebugBar({"theme":"auto","hideEmptyTabs":true});
+phpdebugbar.addTab("request", new PhpDebugBar.DebugBar.Tab({"icon":"tags","order":-100,"title":"Request", "widget": new PhpDebugBar.Widgets.HtmlVariableListWidget()}));
+phpdebugbar.addTab("messages", new PhpDebugBar.DebugBar.Tab({"icon":"list-alt","title":"Messages", "widget": new PhpDebugBar.Widgets.MessagesWidget()}));
+phpdebugbar.addIndicator("time", new PhpDebugBar.DebugBar.Indicator({"icon":"clock-o","tooltip":"Request Duration","link":"timeline"}), "right");
+phpdebugbar.addTab("timeline", new PhpDebugBar.DebugBar.Tab({"icon":"tasks","title":"Timeline", "widget": new PhpDebugBar.Widgets.TimelineWidget()}));
+phpdebugbar.addIndicator("memory", new PhpDebugBar.DebugBar.Indicator({"icon":"cogs","tooltip":"Memory Usage"}), "right");
+phpdebugbar.addTab("exceptions", new PhpDebugBar.DebugBar.Tab({"icon":"bug","title":"Exceptions", "widget": new PhpDebugBar.Widgets.ExceptionsWidget()}));
+phpdebugbar.addIndicator("version", new PhpDebugBar.DebugBar.Indicator({"icon":"laravel phpdebugbar-fab"}), "right");
+phpdebugbar.addTab("views", new PhpDebugBar.DebugBar.Tab({"icon":"leaf","title":"Views", "widget": new PhpDebugBar.Widgets.TemplatesWidget()}));
+phpdebugbar.addTab("queries", new PhpDebugBar.DebugBar.Tab({"icon":"database","title":"Queries", "widget": new PhpDebugBar.Widgets.LaravelQueriesWidget()}));
+phpdebugbar.addTab("models", new PhpDebugBar.DebugBar.Tab({"icon":"cubes","title":"Models", "widget": new PhpDebugBar.Widgets.TableVariableListWidget()}));
+phpdebugbar.addTab("emails", new PhpDebugBar.DebugBar.Tab({"icon":"inbox","title":"Mails", "widget": new PhpDebugBar.Widgets.MailsWidget()}));
+phpdebugbar.addTab("gate", new PhpDebugBar.DebugBar.Tab({"icon":"list-alt","title":"Gate", "widget": new PhpDebugBar.Widgets.MessagesWidget()}));
+phpdebugbar.addIndicator("currentrequest", new PhpDebugBar.DebugBar.Indicator({"icon":"share","link":"request"}), "right");
+phpdebugbar.setDataMap({
+"request": ["request.data", {}],
+"messages": ["messages.messages", []],
+"messages:badge": ["messages.count", null],
+"time": ["time.duration_str", '0ms'],
+"timeline": ["time", {}],
+"memory": ["memory.peak_usage_str", '0B'],
+"exceptions": ["exceptions.exceptions", []],
+"exceptions:badge": ["exceptions.count", null],
+"version": ["laravel.version", ],
+"version:tooltip": ["laravel.tooltip", {}],
+"views": ["views", []],
+"views:badge": ["views.nb_templates", 0],
+"queries": ["queries", []],
+"queries:badge": ["queries.nb_statements", 0],
+"models": ["models", {}],
+"models:badge": ["models.count", 0],
+"emails": ["symfonymailer_mails.mails", []],
+"emails:badge": ["symfonymailer_mails.count", null],
+"gate": ["gate.messages", []],
+"gate:badge": ["gate.count", null],
+"request:badge": ["request.badge", null],
+"currentrequest": ["request.data.uri", ],
+"currentrequest:tooltip": ["request.tooltip", {}]
+});
+phpdebugbar.restoreState();
+phpdebugbar.enableAjaxHandlerTab();
+phpdebugbar.ajaxHandler = new PhpDebugBar.AjaxHandler(phpdebugbar, undefined, true);
+phpdebugbar.ajaxHandler.bindToFetch();
+phpdebugbar.ajaxHandler.bindToXHR();
+phpdebugbar.setOpenHandler(new PhpDebugBar.OpenHandler({"url":"http:\/\/127.0.0.1:8000\/_debugbar\/open"}));
+phpdebugbar.addDataSet({"__meta":{"id":"01K2S2706QCE6RHD7VE12VW83G","datetime":"2025-08-16 16:08:47","utime":1755335327.960044,"method":"GET","uri":"\/unified-gate\/scanner","ip":"127.0.0.1"},"messages":{"count":0,"messages":[]},"time":{"count":5,"start":1755335327.795793,"end":1755335327.960055,"duration":0.164262056350708,"duration_str":"164ms","measures":[{"label":"Booting","start":1755335327.795793,"relative_start":0,"end":1755335327.917278,"relative_end":1755335327.917278,"duration":0.12148499488830566,"duration_str":"121ms","memory":0,"memory_str":"0B","params":[],"collector":"time","group":null},{"label":"Application","start":1755335327.917311,"relative_start":0.12151789665222168,"end":1755335327.960056,"relative_end":9.5367431640625e-7,"duration":0.042745113372802734,"duration_str":"42.75ms","memory":0,"memory_str":"0B","params":[],"collector":"time","group":null},{"label":"Routing","start":1755335327.926251,"relative_start":0.13045787811279297,"end":1755335327.93269,"relative_end":1755335327.93269,"duration":0.0064389705657958984,"duration_str":"6.44ms","memory":0,"memory_str":"0B","params":[],"collector":null,"group":null},{"label":"View: gate.unified-scanner","start":1755335327.958465,"relative_start":0.1626720428466797,"end":1755335327.958465,"relative_end":1755335327.958465,"duration":0,"duration_str":"0\u03bcs","memory":0,"memory_str":"0B","params":[],"collector":"views","group":"View"},{"label":"View: layouts.app_sneat_blank","start":1755335327.958794,"relative_start":0.16300106048583984,"end":1755335327.958794,"relative_end":1755335327.958794,"duration":0,"duration_str":"0\u03bcs","memory":0,"memory_str":"0B","params":[],"collector":"views","group":"View"}]},"memory":{"peak_usage":25311224,"peak_usage_str":"24MB"},"exceptions":{"count":0,"exceptions":[]},"laravel":{"version":"9.x","tooltip":{"Laravel Version":"9.52.20","PHP Version":"8.2.12","Environment":"local","Debug Mode":"Enabled","URL":"127.0.0.1:8000","Timezone":"Asia\/Jakarta","Locale":"id"}},"views":{"count":2,"nb_templates":2,"templates":[{"name":"gate.unified-scanner","param_count":null,"params":[],"start":1755335327.95845,"type":"blade","hash":"bladeG:\\xampp\\htdocs\\app_new\\resources\\views\/gate\/unified-scanner.blade.phpgate.unified-scanner","xdebug_link":{"url":"phpstorm:\/\/open?file=G%3A%2Fxampp%2Fhtdocs%2Fapp_new%2Fresources%2Fviews%2Fgate%2Funified-scanner.blade.php\u0026line=1","ajax":false,"filename":"unified-scanner.blade.php","line":"?"}},{"name":"layouts.app_sneat_blank","param_count":null,"params":[],"start":1755335327.958784,"type":"blade","hash":"bladeG:\\xampp\\htdocs\\app_new\\resources\\views\/layouts\/app_sneat_blank.blade.phplayouts.app_sneat_blank","xdebug_link":{"url":"phpstorm:\/\/open?file=G%3A%2Fxampp%2Fhtdocs%2Fapp_new%2Fresources%2Fviews%2Flayouts%2Fapp_sneat_blank.blade.php\u0026line=1","ajax":false,"filename":"app_sneat_blank.blade.php","line":"?"}}]},"queries":{"count":4,"nb_statements":3,"nb_visible_statements":4,"nb_excluded_statements":0,"nb_failed_statements":0,"accumulated_duration":0.0061600000000000005,"accumulated_duration_str":"6.16ms","memory_usage":0,"memory_usage_str":null,"statements":[{"sql":"Connection Established","type":"transaction","params":[],"bindings":[],"hints":null,"show_copy":false,"backtrace":[{"index":5,"namespace":null,"name":"vendor\/laravel\/framework\/src\/Illuminate\/Session\/SessionManager.php","file":"G:\\xampp\\htdocs\\app_new\\vendor\\laravel\\framework\\src\\Illuminate\\Session\\SessionManager.php","line":106},{"index":6,"namespace":null,"name":"vendor\/laravel\/framework\/src\/Illuminate\/Session\/SessionManager.php","file":"G:\\xampp\\htdocs\\app_new\\vendor\\laravel\\framework\\src\\Illuminate\\Session\\SessionManager.php","line":93},{"index":9,"namespace":null,"name":"vendor\/laravel\/framework\/src\/Illuminate\/Session\/Middleware\/StartSession.php","file":"G:\\xampp\\htdocs\\app_new\\vendor\\laravel\\framework\\src\\Illuminate\\Session\\Middleware\\StartSession.php","line":159},{"index":10,"namespace":null,"name":"vendor\/laravel\/framework\/src\/Illuminate\/Session\/Middleware\/StartSession.php","file":"G:\\xampp\\htdocs\\app_new\\vendor\\laravel\\framework\\src\\Illuminate\\Session\\Middleware\\StartSession.php","line":57},{"index":11,"namespace":null,"name":"vendor\/laravel\/framework\/src\/Illuminate\/Pipeline\/Pipeline.php","file":"G:\\xampp\\htdocs\\app_new\\vendor\\laravel\\framework\\src\\Illuminate\\Pipeline\\Pipeline.php","line":180}],"start":1755335327.940631,"duration":0,"duration_str":"","memory":0,"memory_str":null,"filename":"SessionManager.php:106","source":{"index":5,"namespace":null,"name":"vendor\/laravel\/framework\/src\/Illuminate\/Session\/SessionManager.php","file":"G:\\xampp\\htdocs\\app_new\\vendor\\laravel\\framework\\src\\Illuminate\\Session\\SessionManager.php","line":106},"xdebug_link":{"url":"phpstorm:\/\/open?file=G%3A%2Fxampp%2Fhtdocs%2Fapp_new%2Fvendor%2Flaravel%2Fframework%2Fsrc%2FIlluminate%2FSession%2FSessionManager.php\u0026line=106","ajax":false,"filename":"SessionManager.php","line":"106"},"connection":"app_new","explain":null,"start_percent":0,"width_percent":0},{"sql":"select * from `sessions` where `id` = \u0027dn4d2mBgkN2FQwJcNGYInDz3I0fKhGmcDg1hlp6Q\u0027 limit 1","type":"query","params":[],"bindings":["dn4d2mBgkN2FQwJcNGYInDz3I0fKhGmcDg1hlp6Q"],"hints":null,"show_copy":true,"backtrace":[{"index":14,"namespace":null,"name":"vendor\/laravel\/framework\/src\/Illuminate\/Session\/DatabaseSessionHandler.php","file":"G:\\xampp\\htdocs\\app_new\\vendor\\laravel\\framework\\src\\Illuminate\\Session\\DatabaseSessionHandler.php","line":97},{"index":15,"namespace":null,"name":"vendor\/laravel\/framework\/src\/Illuminate\/Session\/Store.php","file":"G:\\xampp\\htdocs\\app_new\\vendor\\laravel\\framework\\src\\Illuminate\\Session\\Store.php","line":113},{"index":16,"namespace":null,"name":"vendor\/laravel\/framework\/src\/Illuminate\/Session\/Store.php","file":"G:\\xampp\\htdocs\\app_new\\vendor\\laravel\\framework\\src\\Illuminate\\Session\\Store.php","line":101},{"index":17,"namespace":null,"name":"vendor\/laravel\/framework\/src\/Illuminate\/Session\/Store.php","file":"G:\\xampp\\htdocs\\app_new\\vendor\\laravel\\framework\\src\\Illuminate\\Session\\Store.php","line":85},{"index":18,"namespace":null,"name":"vendor\/laravel\/framework\/src\/Illuminate\/Session\/Middleware\/StartSession.php","file":"G:\\xampp\\htdocs\\app_new\\vendor\\laravel\\framework\\src\\Illuminate\\Session\\Middleware\\StartSession.php","line":147}],"start":1755335327.94429,"duration":0.00524,"duration_str":"5.24ms","memory":0,"memory_str":null,"filename":"DatabaseSessionHandler.php:97","source":{"index":14,"namespace":null,"name":"vendor\/laravel\/framework\/src\/Illuminate\/Session\/DatabaseSessionHandler.php","file":"G:\\xampp\\htdocs\\app_new\\vendor\\laravel\\framework\\src\\Illuminate\\Session\\DatabaseSessionHandler.php","line":97},"xdebug_link":{"url":"phpstorm:\/\/open?file=G%3A%2Fxampp%2Fhtdocs%2Fapp_new%2Fvendor%2Flaravel%2Fframework%2Fsrc%2FIlluminate%2FSession%2FDatabaseSessionHandler.php\u0026line=97","ajax":false,"filename":"DatabaseSessionHandler.php","line":"97"},"connection":"app_new","explain":null,"start_percent":0,"width_percent":85.065},{"sql":"select * from `lembaga` where `status` = \u0027aktif\u0027 order by `nama` asc","type":"query","params":[],"bindings":["aktif"],"hints":null,"show_copy":true,"backtrace":[{"index":14,"namespace":null,"name":"app\/Http\/Controllers\/UnifiedGateController.php","file":"G:\\xampp\\htdocs\\app_new\\app\\Http\\Controllers\\UnifiedGateController.php","line":33},{"index":15,"namespace":null,"name":"vendor\/laravel\/framework\/src\/Illuminate\/Routing\/Controller.php","file":"G:\\xampp\\htdocs\\app_new\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\Controller.php","line":54},{"index":16,"namespace":null,"name":"vendor\/laravel\/framework\/src\/Illuminate\/Routing\/ControllerDispatcher.php","file":"G:\\xampp\\htdocs\\app_new\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\ControllerDispatcher.php","line":43},{"index":17,"namespace":null,"name":"vendor\/laravel\/framework\/src\/Illuminate\/Routing\/Route.php","file":"G:\\xampp\\htdocs\\app_new\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\Route.php","line":259},{"index":18,"namespace":null,"name":"vendor\/laravel\/framework\/src\/Illuminate\/Routing\/Route.php","file":"G:\\xampp\\htdocs\\app_new\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\Route.php","line":205}],"start":1755335327.951866,"duration":0.00061,"duration_str":"610\u03bcs","memory":0,"memory_str":null,"filename":"UnifiedGateController.php:33","source":{"index":14,"namespace":null,"name":"app\/Http\/Controllers\/UnifiedGateController.php","file":"G:\\xampp\\htdocs\\app_new\\app\\Http\\Controllers\\UnifiedGateController.php","line":33},"xdebug_link":{"url":"phpstorm:\/\/open?file=G%3A%2Fxampp%2Fhtdocs%2Fapp_new%2Fapp%2FHttp%2FControllers%2FUnifiedGateController.php\u0026line=33","ajax":false,"filename":"UnifiedGateController.php","line":"33"},"connection":"app_new","explain":null,"start_percent":85.065,"width_percent":9.903},{"sql":"select * from `gate_attendance_sessions` where 0 = 1 and `session_date` = \u00272025-08-16 00:00:00\u0027 and `status` = \u0027aktif\u0027","type":"query","params":[],"bindings":["2025-08-16 00:00:00","aktif"],"hints":null,"show_copy":true,"backtrace":[{"index":14,"namespace":null,"name":"app\/Http\/Controllers\/UnifiedGateController.php","file":"G:\\xampp\\htdocs\\app_new\\app\\Http\\Controllers\\UnifiedGateController.php","line":40},{"index":15,"namespace":null,"name":"vendor\/laravel\/framework\/src\/Illuminate\/Routing\/Controller.php","file":"G:\\xampp\\htdocs\\app_new\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\Controller.php","line":54},{"index":16,"namespace":null,"name":"vendor\/laravel\/framework\/src\/Illuminate\/Routing\/ControllerDispatcher.php","file":"G:\\xampp\\htdocs\\app_new\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\ControllerDispatcher.php","line":43},{"index":17,"namespace":null,"name":"vendor\/laravel\/framework\/src\/Illuminate\/Routing\/Route.php","file":"G:\\xampp\\htdocs\\app_new\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\Route.php","line":259},{"index":18,"namespace":null,"name":"vendor\/laravel\/framework\/src\/Illuminate\/Routing\/Route.php","file":"G:\\xampp\\htdocs\\app_new\\vendor\\laravel\\framework\\src\\Illuminate\\Routing\\Route.php","line":205}],"start":1755335327.953891,"duration":0.00031,"duration_str":"310\u03bcs","memory":0,"memory_str":null,"filename":"UnifiedGateController.php:40","source":{"index":14,"namespace":null,"name":"app\/Http\/Controllers\/UnifiedGateController.php","file":"G:\\xampp\\htdocs\\app_new\\app\\Http\\Controllers\\UnifiedGateController.php","line":40},"xdebug_link":{"url":"phpstorm:\/\/open?file=G%3A%2Fxampp%2Fhtdocs%2Fapp_new%2Fapp%2FHttp%2FControllers%2FUnifiedGateController.php\u0026line=40","ajax":false,"filename":"UnifiedGateController.php","line":"40"},"connection":"app_new","explain":null,"start_percent":94.968,"width_percent":5.032}]},"models":{"data":[],"count":0,"key_map":{"retrieved":"Retrieved","created":"Created","updated":"Updated","deleted":"Deleted"},"is_counter":true,"badges":[]},"symfonymailer_mails":{"count":0,"mails":[]},"gate":{"count":0,"messages":[]},"request":{"data":{"status":"200 OK","full_url":"http:\/\/127.0.0.1:8000\/unified-gate\/scanner","action_name":"unified-gate.scanner","controller_action":"App\\Http\\Controllers\\UnifiedGateController@scannerInterface","uri":"GET unified-gate\/scanner","controller":"App\\Http\\Controllers\\UnifiedGateController@scannerInterface\u003Ca href=\u0022phpstorm:\/\/open?file=G%3A%2Fxampp%2Fhtdocs%2Fapp_new%2Fapp%2FHttp%2FControllers%2FUnifiedGateController.php\u0026line=28\u0022 class=\u0022phpdebugbar-widgets-editor-link\u0022\u003E\u003C\/a\u003E","namespace":"App\\Http\\Controllers","prefix":"\/unified-gate","file":"\u003Ca href=\u0022phpstorm:\/\/open?file=G%3A%2Fxampp%2Fhtdocs%2Fapp_new%2Fapp%2FHttp%2FControllers%2FUnifiedGateController.php\u0026line=28\u0022 onclick=\u0022\u0022 class=\u0022phpdebugbar-widgets-editor-link\u0022\u003Eapp\/Http\/Controllers\/UnifiedGateController.php:28-47\u003C\/a\u003E","middleware":"web","duration":"165ms","peak_memory":"26MB","response":"text\/html; charset=UTF-8","request_format":"html","request_query":"\u003Cpre class=sf-dump id=sf-dump-9973509 data-indent-pad=\u0022  \u0022\u003E[]\n\u003C\/pre\u003E\u003Cscript\u003ESfdump(\u0022sf-dump-9973509\u0022, {\u0022maxDepth\u0022:0})\u003C\/script\u003E\n","request_request":"\u003Cpre class=sf-dump id=sf-dump-1474730826 data-indent-pad=\u0022  \u0022\u003E[]\n\u003C\/pre\u003E\u003Cscript\u003ESfdump(\u0022sf-dump-1474730826\u0022, {\u0022maxDepth\u0022:0})\u003C\/script\u003E\n","request_headers":"\u003Cpre class=sf-dump id=sf-dump-1491083227 data-indent-pad=\u0022  \u0022\u003E\u003Cspan class=sf-dump-note\u003Earray:3\u003C\/span\u003E [\u003Csamp data-depth=1 class=sf-dump-expanded\u003E\n  \u0022\u003Cspan class=sf-dump-key\u003Euser-agent\u003C\/span\u003E\u0022 =\u003E \u003Cspan class=sf-dump-note\u003Earray:1\u003C\/span\u003E [\u003Csamp data-depth=2 class=sf-dump-compact\u003E\n    \u003Cspan class=sf-dump-index\u003E0\u003C\/span\u003E =\u003E \u0022\u003Cspan class=sf-dump-str title=\u002281 characters\u0022\u003EMozilla\/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell\/5.1.26100.4768\u003C\/span\u003E\u0022\n  \u003C\/samp\u003E]\n  \u0022\u003Cspan class=sf-dump-key\u003Ehost\u003C\/span\u003E\u0022 =\u003E \u003Cspan class=sf-dump-note\u003Earray:1\u003C\/span\u003E [\u003Csamp data-depth=2 class=sf-dump-compact\u003E\n    \u003Cspan class=sf-dump-index\u003E0\u003C\/span\u003E =\u003E \u0022\u003Cspan class=sf-dump-str title=\u002214 characters\u0022\u003E127.0.0.1:8000\u003C\/span\u003E\u0022\n  \u003C\/samp\u003E]\n  \u0022\u003Cspan class=sf-dump-key\u003Econnection\u003C\/span\u003E\u0022 =\u003E \u003Cspan class=sf-dump-note\u003Earray:1\u003C\/span\u003E [\u003Csamp data-depth=2 class=sf-dump-compact\u003E\n    \u003Cspan class=sf-dump-index\u003E0\u003C\/span\u003E =\u003E \u0022\u003Cspan class=sf-dump-str title=\u002210 characters\u0022\u003EKeep-Alive\u003C\/span\u003E\u0022\n  \u003C\/samp\u003E]\n\u003C\/samp\u003E]\n\u003C\/pre\u003E\u003Cscript\u003ESfdump(\u0022sf-dump-1491083227\u0022, {\u0022maxDepth\u0022:0})\u003C\/script\u003E\n","request_cookies":"\u003Cpre class=sf-dump id=sf-dump-2104660466 data-indent-pad=\u0022  \u0022\u003E[]\n\u003C\/pre\u003E\u003Cscript\u003ESfdump(\u0022sf-dump-2104660466\u0022, {\u0022maxDepth\u0022:0})\u003C\/script\u003E\n","response_headers":"\u003Cpre class=sf-dump id=sf-dump-1705980821 data-indent-pad=\u0022  \u0022\u003E\u003Cspan class=sf-dump-note\u003Earray:3\u003C\/span\u003E [\u003Csamp data-depth=1 class=sf-dump-expanded\u003E\n  \u0022\u003Cspan class=sf-dump-key\u003Econtent-type\u003C\/span\u003E\u0022 =\u003E \u003Cspan class=sf-dump-note\u003Earray:1\u003C\/span\u003E [\u003Csamp data-depth=2 class=sf-dump-compact\u003E\n    \u003Cspan class=sf-dump-index\u003E0\u003C\/span\u003E =\u003E \u0022\u003Cspan class=sf-dump-str title=\u002224 characters\u0022\u003Etext\/html; charset=UTF-8\u003C\/span\u003E\u0022\n  \u003C\/samp\u003E]\n  \u0022\u003Cspan class=sf-dump-key\u003Ecache-control\u003C\/span\u003E\u0022 =\u003E \u003Cspan class=sf-dump-note\u003Earray:1\u003C\/span\u003E [\u003Csamp data-depth=2 class=sf-dump-compact\u003E\n    \u003Cspan class=sf-dump-index\u003E0\u003C\/span\u003E =\u003E \u0022\u003Cspan class=sf-dump-str title=\u002217 characters\u0022\u003Eno-cache, private\u003C\/span\u003E\u0022\n  \u003C\/samp\u003E]\n  \u0022\u003Cspan class=sf-dump-key\u003Edate\u003C\/span\u003E\u0022 =\u003E \u003Cspan class=sf-dump-note\u003Earray:1\u003C\/span\u003E [\u003Csamp data-depth=2 class=sf-dump-compact\u003E\n    \u003Cspan class=sf-dump-index\u003E0\u003C\/span\u003E =\u003E \u0022\u003Cspan class=sf-dump-str title=\u002229 characters\u0022\u003ESat, 16 Aug 2025 09:08:47 GMT\u003C\/span\u003E\u0022\n  \u003C\/samp\u003E]\n\u003C\/samp\u003E]\n\u003C\/pre\u003E\u003Cscript\u003ESfdump(\u0022sf-dump-1705980821\u0022, {\u0022maxDepth\u0022:0})\u003C\/script\u003E\n","session_attributes":"\u003Cpre class=sf-dump id=sf-dump-1509640281 data-indent-pad=\u0022  \u0022\u003E\u003Cspan class=sf-dump-note\u003Earray:1\u003C\/span\u003E [\u003Csamp data-depth=1 class=sf-dump-expanded\u003E\n  \u0022\u003Cspan class=sf-dump-key\u003E_token\u003C\/span\u003E\u0022 =\u003E \u0022\u003Cspan class=sf-dump-str title=\u002240 characters\u0022\u003ED40cynIjK4RbiCvVDZg3r9YjNXVEc1kKZIJIQ0Rz\u003C\/span\u003E\u0022\n\u003C\/samp\u003E]\n\u003C\/pre\u003E\u003Cscript\u003ESfdump(\u0022sf-dump-1509640281\u0022, {\u0022maxDepth\u0022:0})\u003C\/script\u003E\n"},"tooltip":{"status":"200 OK","full_url":"http:\/\/127.0.0.1:8000\/unified-gate\/scanner","action_name":"unified-gate.scanner","controller_action":"App\\Http\\Controllers\\UnifiedGateController@scannerInterface"},"badge":null}}, "01K2S2706QCE6RHD7VE12VW83G");
+
+</script>
+</body>
+</html>

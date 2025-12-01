@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🧪 Laravel Print Integration Test</title>
+    <meta charset="utf-8">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .test-section {
+            background: #f8f9fa;
+            border-left: 4px solid #007bff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .btn {
+            background: #007bff;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin: 5px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn:hover { background: #0056b3; }
+        .btn-success { background: #28a745; }
+        .btn-success:hover { background: #1e7e34; }
+        .btn-warning { background: #ffc107; color: #212529; }
+        .btn-warning:hover { background: #e0a800; }
+        .btn-danger { background: #dc3545; }
+        .btn-danger:hover { background: #c82333; }
+        
+        .result {
+            background: white;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 10px 0;
+            font-family: monospace;
+        }
+        
+        .success { border-left: 4px solid #28a745; }
+        .error { border-left: 4px solid #dc3545; }
+        .warning { border-left: 4px solid #ffc107; }
+        
+        pre {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 3px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Laravel Print Integration Test</h1>
+        <p>Test integrasi print menu dengan aplikasi Laravel</p>
+        
+        <div class="test-section">
+            <h3>📋 1. Setup QR Data untuk Laravel</h3>
+            <p>Simulasi data yang dikirim dari bulk QR page Laravel</p>
+            <button class="btn btn-success" onclick="setupLaravelData()">Setup Laravel Data</button>
+            <button class="btn btn-warning" onclick="checkCurrentData()">Check Data</button>
+            <div id="dataResult" class="result" style="display: none;"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>🖨️ 2. Test Print Menu Laravel Route</h3>
+            <p>Test akses print menu melalui route Laravel yang sebenarnya</p>
+            <a href="http://localhost:8003/lembaga/1/gate-attendance/qr-codes/print-menu" target="_blank" class="btn">
+                Open Laravel Print Menu
+            </a>
+            <button class="btn btn-success" onclick="openWithLaravelData()">Open with Laravel Data</button>
+            <div id="printResult" class="result" style="display: none;"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>🔧 3. Debug Laravel Integration</h3>
+            <p>Debug masalah print yang tidak responsif di aplikasi Laravel</p>
+            <button class="btn btn-warning" onclick="debugLaravelIssue()">Debug Integration</button>
+            <button class="btn btn-danger" onclick="clearAllData()">Clear All Data</button>
+            <div id="debugResult" class="result" style="display: none;"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>🌐 4. Environment Check</h3>
+            <p>Periksa environment dan browser compatibility</p>
+            <button class="btn" onclick="checkEnvironment()">Check Environment</button>
+            <div id="envResult" class="result" style="display: none;"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>📊 5. Print Function Test</h3>
+            <p>Test fungsi print secara langsung</p>
+            <button class="btn btn-success" onclick="testPrintFunction()">Test Print Now</button>
+            <button class="btn btn-warning" onclick="testWithDelay()">Test with Delay</button>
+            <div id="printTestResult" class="result" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script>
+        function setupLaravelData() {
+            // Simulate data dari bulk QR page Laravel
+            const laravelData = {
+                selectedUsers: [
+                    { id: 2001, name: 'Dr. Ahmad Wijaya, M.Pd', type: 'guru', email: 'ahmad@madrasah.edu' },
+                    { id: 2002, name: 'Siti Nurhaliza, S.Pd', type: 'guru', email: 'siti@madrasah.edu' },
+                    { id: 1001, name: 'Muhammad Rizki Pratama', type: 'siswa', kelas: 'VII A', nis: '2024001' },
+                    { id: 1002, name: 'Fatimah Azzahra', type: 'siswa', kelas: 'VII A', nis: '2024002' },
+                    { id: 1003, name: 'Abdullah Rahman', type: 'siswa', kelas: 'VII B', nis: '2024003' },
+                    { id: 3001, name: 'Mahmud Yunus', type: 'staff', jabatan: 'Tata Usaha' },
+                    { id: 3002, name: 'Aminah Hasan', type: 'staff', jabatan: 'Perpustakaan' }
+                ],
+                selectedFormat: 'png',
+                selectedType: 'mixed',
+                lembaga: {
+                    id: 1,
+                    nama: 'Madrasah Aliyah Negeri 1',
+                    alamat: 'Jl. Pendidikan No. 123'
+                },
+                timestamp: new Date().toISOString(),
+                source: 'laravel_bulk_qr',
+                version: '2.0'
+            };
+            
+            // Store in localStorage seperti yang dilakukan oleh bulk QR page
+            localStorage.setItem('qrPrintData', JSON.stringify(laravelData));
+            
+            const result = document.getElementById('dataResult');
+            result.style.display = 'block';
+            result.className = 'result success';
+            result.innerHTML = `
+                <strong>✅ Laravel data berhasil di-setup!</strong><br>
+                📊 Total users: ${laravelData.selectedUsers.length}<br>
+                🏫 Lembaga: ${laravelData.lembaga.nama}<br>
+                📱 Format: ${laravelData.selectedFormat.toUpperCase()}<br>
+                🕒 Timestamp: ${new Date().toLocaleString()}<br>
+                📋 Source: ${laravelData.source}<br>
+                <br>
+                <strong>Data breakdown:</strong><br>
+                - Guru: ${laravelData.selectedUsers.filter(u => u.type === 'guru').length}<br>
+                - Siswa: ${laravelData.selectedUsers.filter(u => u.type === 'siswa').length}<br>
+                - Staff: ${laravelData.selectedUsers.filter(u => u.type === 'staff').length}
+            `;
+        }
+        
+        function checkCurrentData() {
+            const stored = localStorage.getItem('qrPrintData');
+            const result = document.getElementById('dataResult');
+            result.style.display = 'block';
+            
+            if (stored) {
+                try {
+                    const data = JSON.parse(stored);
+                    result.className = 'result success';
+                    result.innerHTML = `
+                        <strong>📊 Data ditemukan!</strong><br>
+                        Total users: ${data.selectedUsers?.length || 0}<br>
+                        Format: ${data.selectedFormat || 'unknown'}<br>
+                        Type: ${data.selectedType || 'unknown'}<br>
+                        Source: ${data.source || 'unknown'}<br>
+                        Lembaga: ${data.lembaga?.nama || 'N/A'}<br>
+                        Timestamp: ${data.timestamp ? new Date(data.timestamp).toLocaleString() : 'N/A'}<br>
+                        <br>
+                        <pre>${JSON.stringify(data, null, 2).substring(0, 500)}...</pre>
+                    `;
+                } catch (e) {
+                    result.className = 'result error';
+                    result.innerHTML = `<strong>❌ Error parsing data:</strong><br>${e.message}`;
+                }
+            } else {
+                result.className = 'result warning';
+                result.innerHTML = `<strong>⚠️ No data found in localStorage</strong><br>Setup data terlebih dahulu`;
+            }
+        }
+        
+        function openWithLaravelData() {
+            // Setup data first
+            setupLaravelData();
+            
+            // Wait then open
+            setTimeout(() => {
+                const newWindow = window.open('http://localhost:8003/lembaga/1/gate-attendance/qr-codes/print-menu', '_blank');
+                
+                const result = document.getElementById('printResult');
+                result.style.display = 'block';
+                
+                if (newWindow) {
+                    result.className = 'result success';
+                    result.innerHTML = `
+                        <strong>✅ Print menu opened with Laravel data!</strong><br>
+                        🔗 URL: http://localhost:8003/lembaga/1/gate-attendance/qr-codes/print-menu<br>
+                        📊 Data: ${JSON.parse(localStorage.getItem('qrPrintData')).selectedUsers.length} users<br>
+                        ⏰ Opened: ${new Date().toLocaleString()}<br>
+                        <br>
+                        <em>Check the new tab and try print functions</em>
+                    `;
+                } else {
+                    result.className = 'result error';
+                    result.innerHTML = `
+                        <strong>❌ Failed to open print menu</strong><br>
+                        Possible causes:<br>
+                        - Popup blocked by browser<br>
+                        - Laravel server not running<br>
+                        - Route not accessible
+                    `;
+                }
+            }, 500);
+        }
+        
+        function debugLaravelIssue() {
+            const result = document.getElementById('debugResult');
+            result.style.display = 'block';
+            result.className = 'result warning';
+            
+            // Check various potential issues
+            const checks = [];
+            
+            // Check localStorage
+            const hasData = localStorage.getItem('qrPrintData') !== null;
+            checks.push(`localStorage Data: ${hasData ? '✅ Present' : '❌ Missing'}`);
+            
+            // Check Laravel server
+            checks.push(`Laravel Server: Testing connection...`);
+            
+            // Check browser
+            const browserInfo = navigator.userAgent;
+            checks.push(`Browser: ${browserInfo.includes('Chrome') ? '✅ Chrome' : browserInfo.includes('Firefox') ? '✅ Firefox' : '⚠️ Other'}`);
+            
+            // Check print capability
+            const canPrint = typeof window.print === 'function';
+            checks.push(`Print Function: ${canPrint ? '✅ Available' : '❌ Not Available'}`);
+            
+            // Check JavaScript errors
+            checks.push(`Console Errors: Check browser console for errors`);
+            
+            result.innerHTML = `
+                <strong>🔧 Laravel Integration Debug Report</strong><br><br>
+                ${checks.join('<br>')}<br><br>
+                
+                <strong>Common Issues & Solutions:</strong><br>
+                1. <strong>No Response on Print:</strong><br>
+                   - Check browser console for JavaScript errors<br>
+                   - Ensure print menu loaded properly<br>
+                   - Try different browser<br><br>
+                   
+                2. <strong>No QR Data:</strong><br>
+                   - Generate QR codes first from bulk QR page<br>
+                   - Check localStorage has qrPrintData<br>
+                   - Use "Setup Laravel Data" button above<br><br>
+                   
+                3. <strong>Route Issues:</strong><br>
+                   - Ensure Laravel server running on port 8003<br>
+                   - Check route is registered correctly<br>
+                   - Verify lembaga parameter in URL<br><br>
+                   
+                <strong>Debugging Steps:</strong><br>
+                1. Open browser developer tools (F12)<br>
+                2. Check Console tab for errors<br>
+                3. Check Network tab for failed requests<br>
+                4. Verify localStorage in Application tab
+            `;
+        }
+        
+        function checkEnvironment() {
+            const result = document.getElementById('envResult');
+            result.style.display = 'block';
+            result.className = 'result';
+            
+            const env = {
+                userAgent: navigator.userAgent,
+                cookieEnabled: navigator.cookieEnabled,
+                javaEnabled: navigator.javaEnabled ? navigator.javaEnabled() : 'N/A',
+                language: navigator.language,
+                platform: navigator.platform,
+                onLine: navigator.onLine,
+                storageSupport: typeof(Storage) !== "undefined",
+                localStorage: localStorage.length,
+                printSupport: typeof window.print === 'function',
+                currentURL: window.location.href,
+                timestamp: new Date().toISOString()
+            };
+            
+            result.innerHTML = `
+                <strong>🌐 Environment Check Report</strong><br><br>
+                <strong>Browser:</strong> ${env.userAgent}<br>
+                <strong>Platform:</strong> ${env.platform}<br>
+                <strong>Language:</strong> ${env.language}<br>
+                <strong>Online:</strong> ${env.onLine ? '✅ Yes' : '❌ No'}<br>
+                <strong>Cookies:</strong> ${env.cookieEnabled ? '✅ Enabled' : '❌ Disabled'}<br>
+                <strong>Storage:</strong> ${env.storageSupport ? '✅ Supported' : '❌ Not Supported'}<br>
+                <strong>LocalStorage Items:</strong> ${env.localStorage}<br>
+                <strong>Print Function:</strong> ${env.printSupport ? '✅ Available' : '❌ Not Available'}<br>
+                <strong>Current URL:</strong> ${env.currentURL}<br>
+                <br>
+                <strong>Recommendations:</strong><br>
+                ${env.printSupport ? '✅ Print function available' : '❌ Print not supported in this browser'}<br>
+                ${env.storageSupport ? '✅ Can store QR data' : '❌ Cannot store QR data'}<br>
+                ${env.onLine ? '✅ Can access Laravel server' : '❌ No internet connection'}
+            `;
+        }
+        
+        function testPrintFunction() {
+            const result = document.getElementById('printTestResult');
+            result.style.display = 'block';
+            
+            try {
+                console.log('Testing print function...');
+                
+                // Create test content
+                const testContent = `
+                    <div style="padding: 20mm;">
+                        <h2>🧪 Print Function Test</h2>
+                        <p>This is a test print from Laravel QR Print Integration Test.</p>
+                        <p>Timestamp: ${new Date().toLocaleString()}</p>
+                        <p>If you can see this in print preview, the print function works!</p>
+                    </div>
+                `;
+                
+                // Create temporary print area
+                const printArea = document.createElement('div');
+                printArea.innerHTML = testContent;
+                printArea.style.display = 'none';
+                document.body.appendChild(printArea);
+                
+                // Trigger print
+                window.print();
+                
+                // Clean up
+                setTimeout(() => {
+                    document.body.removeChild(printArea);
+                }, 1000);
+                
+                result.className = 'result success';
+                result.innerHTML = `
+                    <strong>✅ Print function test initiated!</strong><br>
+                    🖨️ Print dialog should have opened<br>
+                    ⏰ Test time: ${new Date().toLocaleString()}<br>
+                    <br>
+                    <em>If print dialog opened, the function works correctly.</em>
+                `;
+                
+            } catch (error) {
+                result.className = 'result error';
+                result.innerHTML = `
+                    <strong>❌ Print function test failed!</strong><br>
+                    Error: ${error.message}<br>
+                    <br>
+                    This indicates a browser compatibility issue.
+                `;
+            }
+        }
+        
+        function testWithDelay() {
+            const result = document.getElementById('printTestResult');
+            result.style.display = 'block';
+            result.className = 'result warning';
+            result.innerHTML = `
+                <strong>⏳ Print test with delay...</strong><br>
+                Waiting 3 seconds before triggering print...<br>
+                ⏰ Started: ${new Date().toLocaleString()}
+            `;
+            
+            setTimeout(() => {
+                try {
+                    console.log('Delayed print test...');
+                    window.print();
+                    
+                    result.className = 'result success';
+                    result.innerHTML = `
+                        <strong>✅ Delayed print test completed!</strong><br>
+                        🖨️ Print dialog opened after 3 second delay<br>
+                        ⏰ Executed: ${new Date().toLocaleString()}<br>
+                        <br>
+                        <em>Delay helps ensure page is fully loaded before print.</em>
+                    `;
+                    
+                } catch (error) {
+                    result.className = 'result error';
+                    result.innerHTML = `
+                        <strong>❌ Delayed print test failed!</strong><br>
+                        Error: ${error.message}
+                    `;
+                }
+            }, 3000);
+        }
+        
+        function clearAllData() {
+            localStorage.clear();
+            
+            const results = document.querySelectorAll('.result');
+            results.forEach(result => {
+                result.style.display = 'none';
+            });
+            
+            alert('🗑️ All data cleared!\nLocalStorage has been emptied.');
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🧪 Laravel Print Integration Test loaded');
+        });
+    </script>
+</body>
+</html>

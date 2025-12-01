@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🔥 EMERGENCY BUTTON TEST</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            padding: 40px; 
+            background: linear-gradient(135deg, #ff6b6b, #feca57);
+            color: white;
+        }
+        .emergency-container {
+            background: white;
+            color: #333;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        .test-button {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+            border: none;
+            padding: 20px 40px;
+            margin: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            box-shadow: 0 6px 20px rgba(238, 90, 36, 0.3);
+            transition: all 0.3s ease;
+        }
+        .test-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(238, 90, 36, 0.4);
+        }
+        .log-area {
+            background: #2c3e50;
+            color: #2ecc71;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            text-align: left;
+            font-family: monospace;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .critical { color: #e74c3c; font-weight: bold; }
+        .success { color: #2ecc71; font-weight: bold; }
+        .warning { color: #f39c12; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="emergency-container">
+        <h1>🔥 EMERGENCY BUTTON DIAGNOSIS</h1>
+        <p>Testing ABSOLUTE BASIC onclick functionality</p>
+        
+        <!-- METHOD 1: Direct onclick with alert -->
+        <button class="test-button" onclick="alert('🎯 ONCLICK METHOD 1 WORKS!')">
+            🎯 Test Method 1 (Direct Alert)
+        </button>
+        
+        <!-- METHOD 2: onclick calling function -->
+        <button class="test-button" onclick="testFunction()">
+            🧪 Test Method 2 (Function Call)
+        </button>
+        
+        <!-- METHOD 3: Same ID and structure as unified-scanner -->
+        <button id="start-scan" class="test-button" onclick="handleStartScan(); return false;">
+            ▶️ Test Method 3 (Same as Unified)
+        </button>
+        
+        <!-- METHOD 4: addEventListener -->
+        <button id="addEventListener-test" class="test-button">
+            🔧 Test Method 4 (addEventListener)
+        </button>
+        
+        <div class="log-area" id="logArea">
+            <div class="success">🚀 EMERGENCY TEST LOADED</div>
+        </div>
+    </div>
+
+    <script>
+        // Enhanced logging
+        function log(message, type = 'success') {
+            const logArea = document.getElementById('logArea');
+            const timestamp = new Date().toLocaleTimeString();
+            const className = type;
+            logArea.innerHTML += `<div class="${className}">[${timestamp}] ${message}</div>`;
+            logArea.scrollTop = logArea.scrollHeight;
+            console.log(`[${type.toUpperCase()}] ${message}`);
+        }
+
+        // Method 2: Function call
+        function testFunction() {
+            alert('🧪 FUNCTION CALL WORKS!');
+            log('✅ testFunction() executed successfully', 'success');
+        }
+
+        // Method 3: Same function as unified-scanner
+        function handleStartScan() {
+            alert('▶️ HANDLE START SCAN WORKS!');
+            log('✅ handleStartScan() executed successfully', 'success');
+            
+            const btn = document.getElementById('start-scan');
+            if (btn) {
+                btn.innerHTML = '⏳ LOADING...';
+                btn.disabled = true;
+                
+                setTimeout(() => {
+                    btn.innerHTML = '▶️ Test Method 3 (Same as Unified)';
+                    btn.disabled = false;
+                    log('✅ Button state reset completed', 'success');
+                }, 2000);
+            }
+        }
+
+        // Global error handler
+        window.addEventListener('error', function(e) {
+            log(`🚨 CRITICAL ERROR: ${e.message} at line ${e.lineno}`, 'critical');
+            alert('CRITICAL ERROR: ' + e.message);
+        });
+
+        // DOM ready handler
+        document.addEventListener('DOMContentLoaded', function() {
+            log('✅ DOM Ready - Starting comprehensive button test', 'success');
+            
+            // Method 4: addEventListener
+            const addEventBtn = document.getElementById('addEventListener-test');
+            if (addEventBtn) {
+                addEventBtn.addEventListener('click', function() {
+                    alert('🔧 ADDEVENTLISTENER WORKS!');
+                    log('✅ addEventListener method working', 'success');
+                });
+                log('✅ addEventListener attached successfully', 'success');
+            } else {
+                log('❌ addEventListener button not found', 'critical');
+            }
+            
+            // Test button detection
+            const startBtn = document.getElementById('start-scan');
+            if (startBtn) {
+                log('✅ start-scan button found with ID: ' + startBtn.id, 'success');
+                log('✅ onclick attribute: ' + startBtn.getAttribute('onclick'), 'success');
+            } else {
+                log('❌ start-scan button NOT FOUND!', 'critical');
+            }
+            
+            // Test global functions
+            if (typeof handleStartScan === 'function') {
+                log('✅ handleStartScan function is accessible globally', 'success');
+            } else {
+                log('❌ handleStartScan function NOT accessible!', 'critical');
+            }
+            
+            log('🎯 ALL TESTS INITIALIZED - Click buttons above to test!', 'warning');
+        });
+
+        log('📜 Script loaded - All functions defined', 'success');
+    </script>
+</body>
+</html>

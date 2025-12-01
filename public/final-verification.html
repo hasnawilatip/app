@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🎯 FINAL VERIFICATION TEST</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 40px;
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            text-align: center;
+        }
+        .test-container {
+            background: white;
+            color: #333;
+            padding: 50px;
+            border-radius: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+        }
+        .final-button {
+            background: linear-gradient(45deg, #28a745, #20c997);
+            color: white;
+            border: none;
+            padding: 20px 40px;
+            margin: 15px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(40, 167, 69, 0.3);
+            transition: all 0.3s ease;
+        }
+        .final-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(40, 167, 69, 0.4);
+        }
+        .success-log {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+            font-family: monospace;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .instruction {
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🎯 FINAL VERIFICATION TEST</h1>
+        <p>Testing if the button issue is COMPLETELY RESOLVED</p>
+        
+        <div class="instruction">
+            <h3>📋 Test Instructions:</h3>
+            <ol style="text-align: left;">
+                <li><strong>Test 1:</strong> Click "Direct Alert" - Should show immediate alert</li>
+                <li><strong>Test 2:</strong> Click "Same Function" - Should work like unified-scanner</li>
+                <li><strong>Chrome/Firefox:</strong> Open <code>http://localhost:8000/unified-gate/scanner</code></li>
+                <li><strong>Compare:</strong> Do buttons work in all browsers?</li>
+            </ol>
+        </div>
+        
+        <!-- EXACT SAME TESTS -->
+        <button class="final-button" onclick="alert('✅ DIRECT ALERT WORKS!')">
+            ⚡ Test 1: Direct Alert
+        </button>
+        
+        <button class="final-button" onclick="testUnifiedFunction()">
+            🎯 Test 2: Same Function as Unified
+        </button>
+        
+        <button class="final-button" onclick="openUnifiedScanner()">
+            🚀 Test 3: Open Unified Scanner
+        </button>
+        
+        <div class="success-log" id="testLog">
+            <strong>📊 Test Results:</strong><br>
+        </div>
+        
+        <div class="instruction" style="font-size: 14px; color: #666;">
+            <p><strong>🔍 If buttons work here but NOT in unified-scanner:</strong></p>
+            <ul style="text-align: left;">
+                <li>Clear browser cache (Ctrl+Shift+Delete)</li>
+                <li>Hard refresh unified-scanner page (Ctrl+F5)</li>
+                <li>Check browser console for JavaScript errors (F12)</li>
+                <li>Try different browser (Chrome, Firefox, Edge)</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function log(message, type = 'success') {
+            const testLog = document.getElementById('testLog');
+            const timestamp = new Date().toLocaleTimeString();
+            testLog.innerHTML += `<div>[${timestamp}] ${message}</div>`;
+            testLog.scrollTop = testLog.scrollHeight;
+            console.log(`[${type.toUpperCase()}] ${message}`);
+        }
+        
+        // SAME FUNCTION AS UNIFIED SCANNER
+        function testUnifiedFunction() {
+            alert('🎯 UNIFIED FUNCTION WORKS! This is the same function used in unified-scanner!');
+            log('✅ testUnifiedFunction executed successfully - UNIFIED SCANNER SHOULD WORK!', 'success');
+            
+            // Same button state change as unified scanner
+            const btn = event.target;
+            if (btn) {
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '⏳ Loading...';
+                btn.disabled = true;
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                    log('✅ Button state change completed - EXACT SAME AS UNIFIED SCANNER', 'success');
+                }, 2000);
+            }
+        }
+        
+        function openUnifiedScanner() {
+            const unifiedUrl = 'http://127.0.0.1:8000/unified-gate/scanner';
+            window.open(unifiedUrl, '_blank');
+            log('✅ Opening unified scanner in new tab: ' + unifiedUrl, 'success');
+            alert('🚀 Unified scanner opened in new tab - TEST THE BUTTONS THERE!');
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            log('✅ FINAL VERIFICATION TEST LOADED', 'success');
+            log('🌐 Browser: ' + navigator.userAgent.substring(0, 50) + '...', 'info');
+            log('📍 Current URL: ' + window.location.href, 'info');
+            log('🎯 Ready for final testing - click buttons above!', 'success');
+        });
+        
+        window.addEventListener('error', function(e) {
+            log('🚨 ERROR: ' + e.message + ' at line ' + e.lineno, 'error');
+        });
+        
+        log('📜 Final verification script loaded successfully', 'success');
+    </script>
+</body>
+</html>

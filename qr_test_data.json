@@ -1,0 +1,6 @@
+{
+    "simple_json": "{\"id\":\"G001\",\"type\":\"guru\",\"lembaga\":1,\"token\":\"5ae2f150\"}",
+    "url_format": "https:\/\/madrasah.app\/scan?id=G001&type=guru&l=1&t=5ae2f150",
+    "short_code": "MDR-RzAwMTpndXJ1OjE6NWFlMmYx",
+    "current_encrypted": "ZW5jcnlwdGVkX2VuY3J5cHRlZF9lbmNyeXB0ZWRfZW5jcnlwdGVkX2VuY3J5cHRlZF9lbmNyeXB0ZWRfZW5jcnlwdGVkX2VuY3J5cHRlZF9lbmNyeXB0ZWRfZW5jcnlwdGVkX2VuY3J5cHRlZF9lbmNyeXB0ZWRfZW5jcnlwdGVkX2VuY3J5cHRlZF9lbmNyeXB0ZWRf..."
+}

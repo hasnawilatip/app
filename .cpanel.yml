@@ -1,0 +1,42 @@
+---
+# cPanel Deployment Configuration
+# Auto-deploy configuration for Laravel application
+
+deployment:
+  tasks:
+    # Set deployment path (sesuaikan dengan struktur hosting Anda)
+    - export DEPLOYPATH=/home/$USER/public_html/madrasah
+    
+    # Copy files to deployment directory
+    - /bin/cp -R . $DEPLOYPATH/
+    
+    # Navigate to deployment directory  
+    - cd $DEPLOYPATH
+    
+    # Install/Update Composer dependencies (production only)
+    - composer install --no-dev --optimize-autoloader --no-interaction --ignore-platform-reqs
+    
+    # Laravel optimization commands
+    - php artisan config:clear
+    - php artisan cache:clear
+    - php artisan route:clear
+    - php artisan view:clear
+    
+    # Cache for production performance
+    - php artisan config:cache
+    - php artisan route:cache
+    - php artisan view:cache
+    
+    # Run database migrations (force for production)
+    - php artisan migrate --force --no-interaction
+    
+    # Create storage symbolic link
+    - php artisan storage:link --force
+    
+    # Set proper file permissions
+    - chmod -R 755 storage/
+    - chmod -R 755 bootstrap/cache/
+    
+    # Optional: Build frontend assets (if Node.js available)
+    # - npm ci --only=production --no-audit
+    # - npm run build

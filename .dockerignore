@@ -1,0 +1,58 @@
+# Docker ignore file - Exclude unnecessary files from Docker build context
+.git/
+.github/
+node_modules/
+vendor/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Development files
+.env
+.env.example
+.gitignore
+.gitattributes
+README.md
+DEPLOYMENT_GUIDE.md
+MIGRATION_UPDATE_GUIDE.md
+VALIDATION_SYSTEM_SUMMARY.md
+GIT_USAGE.md
+ADMIN_ACCOUNTS.md
+docs/
+
+# Test and development files
+tests/
+.phpunit*
+phpunit.xml
+_ide_helper.php
+clean_migrations.*
+create_guru_user*.sql
+test_*.php
+verify_*.php
+update_kelas.php
+
+# Temporary files
+backups/
+storage/logs/*.log
+storage/debugbar/
+bootstrap/cache/*.php
+storage/framework/cache/data/*
+storage/framework/sessions/*
+storage/framework/views/*
+
+# Build artifacts
+.vite/
+public/hot
+public/build/manifest.json
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
